@@ -1,0 +1,3208 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2D4739" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Nhật Ký Mẹ Bầu" />
+  <title>Nhật Ký Mẹ Bầu — Tuần 6</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%232D4739'/%3E%3Cpath d='M64 96C64 96 32 76 32 51C32 39.4 41.2 30 52.5 30C58.8 30 62.5 33.1 64 36.4C65.5 33.1 69.2 30 75.5 30C86.8 30 96 39.4 96 51C96 76 64 96 64 96Z' fill='%23C07A55'/%3E%3Ccircle cx='64' cy='58' r='10' fill='%23F5F7F5'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <style>
+    :root {
+      --forest: #2D4739;
+      --forest-dark: #22362B;
+      --sage: #4B6E5B;
+      --sage-tint: #E8F0EB;
+      --bg: #F5F7F5;
+      --card: #FFFFFF;
+      --border: #E0E7E2;
+      --ink: #1E2D24;
+      --muted: #5F7166;
+      --terracotta: #C07A55;
+      --terracotta-dark: #A56442;
+      --terracotta-soft: #F9EFE9;
+      --brick: #B44332;
+      --brick-soft: #FBECE9;
+      --amber: #9A6B16;
+      --amber-soft: #FEF6E6;
+      --shadow-soft: 0 8px 24px -8px rgba(45, 71, 57, 0.14), 0 2px 6px -2px rgba(45, 71, 57, 0.05);
+      --shadow-card: 0 3px 12px -4px rgba(45, 71, 57, 0.07), 0 1px 2px rgba(45, 71, 57, 0.03);
+      --shadow-fab: 0 10px 26px -4px rgba(192, 122, 85, 0.45), 0 4px 10px -2px rgba(45, 71, 57, 0.16);
+      --nav-h: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: #E5EBE7;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+      box-shadow: 0 0 42px rgba(45, 71, 57, 0.14);
+      overflow-x: hidden;
+    }
+
+    .tab-panel {
+      display: none;
+      padding: 14px 14px calc(148px + env(safe-area-inset-bottom, 0px));
+      animation: fadeIn 0.2s ease;
+    }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    .page-header { margin-bottom: 12px; }
+    .page-title { font-size: 20px; font-weight: 800; color: var(--forest); letter-spacing: -0.01em; }
+    .page-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 12px;
+    }
+    .card-tight { padding: 11px 12px; }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .card-title { font-size: 14.5px; font-weight: 700; color: var(--forest); }
+    .card-sub { font-size: 12px; color: var(--muted); }
+
+    .row { display: flex; align-items: center; gap: 8px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .stack-sm > * + * { margin-top: 8px; }
+
+    .hero-card {
+      background: linear-gradient(145deg, var(--forest) 0%, #375746 100%);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      right: -36px;
+      top: -36px;
+      pointer-events: none;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sage-tint);
+      color: var(--forest);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--terracotta);
+    }
+    .hero-clock {
+      text-align: right;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 8px 11px;
+      border-radius: 14px;
+      flex-shrink: 0;
+    }
+    .hero-clock strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+    }
+    .hero-clock span { font-size: 10px; opacity: 0.78; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 11px;
+    }
+    .hero-stat span { display: block; opacity: 0.72; font-size: 10.5px; }
+    .hero-stat strong { font-size: 12.5px; font-weight: 700; }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background: var(--sage-tint);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-track.hero-track {
+      background: rgba(255, 255, 255, 0.18);
+      height: 7px;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--sage);
+      transition: width 0.3s ease;
+    }
+    .progress-fill.terra { background: var(--terracotta); }
+    .progress-fill.water { background: linear-gradient(90deg, #5A91AC 0%, var(--sage) 100%); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+      text-decoration: none;
+      user-select: none;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-block { width: 100%; }
+    .btn-sm { min-height: 40px; padding: 7px 12px; font-size: 12.5px; border-radius: 12px; }
+    .btn-xs { min-height: 36px; padding: 5px 10px; font-size: 11.5px; border-radius: 10px; }
+
+    .btn-forest { background: var(--forest); color: #FFFFFF; }
+    .btn-sage { background: var(--sage-tint); color: var(--forest); border-color: #CFE0D5; }
+    .btn-terra { background: var(--terracotta); color: #FFFFFF; box-shadow: 0 6px 16px -6px rgba(192, 122, 85, 0.5); }
+    .btn-brick { background: var(--brick); color: #FFFFFF; box-shadow: 0 6px 16px -6px rgba(180, 67, 50, 0.45); }
+    .btn-outline { background: #FFFFFF; color: var(--forest); border-color: var(--border); }
+    .btn-ghost { background: var(--bg); color: var(--muted); border-color: var(--border); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-sage { background: var(--sage-tint); color: var(--forest); }
+    .badge-terra { background: var(--terracotta-soft); color: var(--terracotta-dark); }
+    .badge-brick { background: var(--brick-soft); color: var(--brick); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-muted { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+
+    .field { margin-bottom: 10px; }
+    .field:last-child { margin-bottom: 0; }
+    .label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .input, .textarea, .select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .input:focus, .textarea:focus, .select:focus {
+      border-color: var(--sage);
+      background: #FFFFFF;
+    }
+    .textarea {
+      min-height: 82px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .check-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: var(--shadow-card);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .check-card.done {
+      background: var(--sage-tint);
+      border-color: #C9D9CF;
+    }
+    .check-circle {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 50%;
+      border: 2px solid #A8BEB1;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #FFFFFF;
+      margin-top: 2px;
+      padding: 0;
+    }
+    .check-card.done .check-circle {
+      background: var(--sage);
+      border-color: var(--sage);
+    }
+    .check-card.done .check-title,
+    .check-card.done .check-desc {
+      text-decoration: line-through;
+      opacity: 0.72;
+    }
+
+    .quick-husband-card {
+      background: linear-gradient(135deg, #FDF6F2 0%, #FFFFFF 100%);
+      border: 1px solid #EAD3C6;
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .chip-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .chip-scroll::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      min-height: 38px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chip.active {
+      background: var(--forest);
+      color: #FFFFFF;
+      border-color: var(--forest);
+    }
+
+    .symptom-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .symptom-chip {
+      min-height: 36px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .symptom-chip.active {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta);
+      color: var(--terracotta-dark);
+    }
+
+    details.collapsible {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    details.collapsible summary {
+      list-style: none;
+      padding: 11px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--forest);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+    }
+    details.collapsible summary::-webkit-details-marker { display: none; }
+    details.collapsible .collapsible-body {
+      padding: 10px 12px 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 44px;
+    }
+    .switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      border-radius: 999px;
+      background: #C7D3CC;
+      border: none;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+    .switch.on { background: var(--sage); }
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease;
+    }
+    .switch.on::after { transform: translateX(20px); }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -6px 24px -8px rgba(45, 71, 57, 0.12);
+      z-index: 40;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      height: var(--nav-h);
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+    .nav-btn.active {
+      color: var(--forest);
+      font-weight: 700;
+    }
+    .nav-btn.active svg { stroke-width: 2.3; }
+
+    .fab-wrap {
+      position: fixed;
+      bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      right: max(16px, calc(50% - 240px + 16px));
+      z-index: 45;
+    }
+    .fab-pulse {
+      position: absolute;
+      inset: -4px;
+      border-radius: 999px;
+      border: 2px solid rgba(192, 122, 85, 0.48);
+      animation: fabBreath 2.6s ease-out infinite;
+      pointer-events: none;
+    }
+    @keyframes fabBreath {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(1.13); opacity: 0; }
+      100% { transform: scale(1.13); opacity: 0; }
+    }
+    .fab-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--terracotta);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: var(--shadow-fab);
+      cursor: pointer;
+      letter-spacing: 0.01em;
+    }
+    .fab-btn:active { transform: scale(0.97); }
+
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 38, 30, 0.52);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .sheet {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translate(-50%, 102%);
+      width: 100%;
+      max-width: 480px;
+      max-height: 91vh;
+      background: #FFFFFF;
+      border-radius: 24px 24px 0 0;
+      z-index: 65;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.18);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .sheet.open { transform: translate(-50%, 0); }
+    .sheet-handle {
+      width: 42px;
+      height: 4px;
+      border-radius: 999px;
+      background: #D0DBD4;
+      margin: 10px auto 6px;
+      flex-shrink: 0;
+    }
+    .sheet-head {
+      padding: 4px 16px 10px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .sheet-body {
+      padding: 12px 16px 20px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .icon-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .preset-card {
+      text-align: left;
+      min-height: 68px;
+      padding: 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .preset-card strong { font-size: 13px; color: var(--forest); line-height: 1.25; }
+    .preset-card span { font-size: 10.5px; color: var(--muted); }
+    .preset-card.selected {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta);
+    }
+    .preset-card.selected strong { color: var(--terracotta-dark); }
+    .preset-card.urgent {
+      background: #FCF5F3;
+      border-color: #E7C2BB;
+    }
+    .preset-card.urgent strong { color: var(--brick); }
+    .preset-card.urgent.selected {
+      background: var(--brick-soft);
+      border-color: var(--brick);
+      box-shadow: 0 0 0 1px var(--brick) inset;
+    }
+
+    .toast {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top, 14px));
+      left: 50%;
+      transform: translate(-50%, -16px);
+      width: calc(100% - 28px);
+      max-width: 448px;
+      background: var(--forest);
+      color: #FFFFFF;
+      padding: 12px 14px;
+      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    .toast-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #84C9A1;
+      flex-shrink: 0;
+    }
+    .toast.warn .toast-dot { background: var(--terracotta); }
+    .toast.err .toast-dot { background: #EA7A6A; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 38, 30, 0.5);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 340px;
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 44px rgba(0,0,0,0.22);
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(255,255,255,0.4);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .note-box {
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.48;
+      border: 1px solid var(--border);
+      background: var(--sage-tint);
+      color: var(--forest);
+    }
+    .note-box.brick {
+      background: var(--brick-soft);
+      border-color: #E7C2BB;
+      color: var(--brick);
+    }
+    .note-box.terra {
+      background: var(--terracotta-soft);
+      border-color: #EAD3C6;
+      color: #6B3B22;
+    }
+
+    .groc-item {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .groc-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .groc-status-pill {
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: none;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .groc-status-need { background: var(--terracotta-soft); color: var(--terracotta-dark); }
+    .groc-status-bought { background: var(--sage-tint); color: var(--forest); }
+    .groc-status-have { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+
+    .btn-del-groc {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid #EBD4CF;
+      background: #FCF7F6;
+      color: var(--brick);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mini-input {
+      min-height: 36px;
+      padding: 5px 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 12.5px;
+      color: var(--ink);
+      outline: none;
+    }
+    .mini-input:focus { border-color: var(--sage); background: #FFFFFF; }
+
+    .hist-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .hist-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .text-muted { color: var(--muted); }
+    .text-forest { color: var(--forest); }
+    .text-terra { color: var(--terracotta-dark); }
+    .text-brick { color: var(--brick); }
+    .text-sm { font-size: 12.5px; }
+    .text-xs { font-size: 11.5px; }
+    .fw-bold { font-weight: 700; }
+    .tabular { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+      <span class="toast-dot"></span>
+      <span id="toast-msg"></span>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <h3 id="confirm-title" class="card-title" style="margin-bottom:6px;">Xác nhận</h3>
+        <p id="confirm-desc" class="text-sm text-muted" style="margin-bottom:16px;"></p>
+        <div class="grid-2">
+          <button id="confirm-cancel" class="btn btn-ghost btn-sm" type="button">Hủy</button>
+          <button id="confirm-ok" class="btn btn-terra btn-sm" type="button">Đồng ý</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: HÔM NAY ==================== -->
+    <main id="tab-today" class="tab-panel active">
+      <section class="hero-card">
+        <div class="row-between" style="align-items:flex-start;">
+          <div>
+            <span id="hero-badge" class="hero-pill">
+              <span class="hero-dot"></span>
+              Tuần 6 · 3 tháng đầu
+            </span>
+            <h1 style="font-size:19px;font-weight:800;margin-top:8px;">
+              Chào <span id="hero-wife-name">Mẹ bầu yêu</span>
+            </h1>
+            <p id="hero-date" style="font-size:11.5px;opacity:0.8;margin-top:2px;"></p>
+          </div>
+          <div class="hero-clock">
+            <strong id="live-clock">00:00</strong>
+            <span>Hiện tại</span>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <div class="row-between" style="font-size:11.5px;margin-bottom:5px;">
+            <span id="hero-stage-text">Tuần 6 / 12 — Tam cá nguyệt 1</span>
+            <strong id="hero-countdown-t1" style="color:#F5D3BF;">Còn -- ngày hết T1</strong>
+          </div>
+          <div class="progress-track hero-track">
+            <div id="hero-stage-bar" class="progress-fill terra" style="width:50%;"></div>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-stat">
+            <span>Hết T1 (12 tuần)</span>
+            <strong id="ms-t1">22/01/2027</strong>
+          </div>
+          <div class="hero-stat">
+            <span>Vào T2 (13 tuần)</span>
+            <strong id="ms-t2">29/01/2027</strong>
+          </div>
+          <div class="hero-stat">
+            <span>Vào T3 (28 tuần)</span>
+            <strong id="ms-t3">14/05/2027</strong>
+          </div>
+          <div class="hero-stat">
+            <span>Dự sinh (40 tuần)</span>
+            <strong id="ms-edd" style="color:#F5D3BF;">06/08/2027</strong>
+          </div>
+        </div>
+        <p id="hero-due-countdown" style="font-size:10.5px;opacity:0.75;margin-top:8px;"></p>
+      </section>
+
+      <!-- Quick Card: Cần chồng hỗ trợ? -->
+      <section class="quick-husband-card">
+        <div class="row-between" style="margin-bottom:8px;">
+          <div>
+            <h2 class="card-title" style="color:var(--terracotta-dark);">Cần chồng hỗ trợ?</h2>
+            <p class="card-sub" id="home-husband-status">Chạm nhanh để báo điện thoại chồng</p>
+          </div>
+          <button type="button" class="btn btn-xs btn-sage" id="btn-home-open-alert">Mở bảng</button>
+        </div>
+        <div class="grid-3">
+          <button type="button" class="btn btn-sm btn-outline" data-quick-preset="nausea" style="color:var(--terracotta-dark);border-color:#E7CFC2;">Nghén / mệt</button>
+          <button type="button" class="btn btn-sm btn-brick" data-quick-preset="urgent">Cần ngay</button>
+          <a id="home-quick-call" href="tel:" class="btn btn-sm btn-forest">Gọi điện</a>
+        </div>
+      </section>
+
+      <!-- Xuất lịch .ics -->
+      <button id="btn-export-ics-home" type="button" class="btn btn-terra btn-block" style="margin-bottom:12px;">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+        </svg>
+        Xuất lịch nhắc (.ics) vào điện thoại
+      </button>
+
+      <!-- Bộ đếm nước 2.000 ml -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Nước &amp; chất lỏng hôm nay</h2>
+            <p class="card-sub">Mục tiêu <strong id="water-goal-text">2.000</strong> ml • chia 6 khung giờ</p>
+          </div>
+          <span id="water-pct-badge" class="badge badge-sage tabular">0%</span>
+        </div>
+        <div class="row" style="align-items:baseline;margin-bottom:8px;">
+          <strong id="water-current-text" class="tabular" style="font-size:26px;font-weight:800;color:var(--forest);">0</strong>
+          <span class="text-sm text-muted">/ <span id="water-goal-inline">2.000</span> ml</span>
+        </div>
+        <div class="progress-track" style="margin-bottom:10px;">
+          <div id="water-bar" class="progress-fill water" style="width:0%;"></div>
+        </div>
+        <div class="grid-4" style="margin-bottom:10px;">
+          <button type="button" class="btn btn-sm btn-sage" data-water="150">+150</button>
+          <button type="button" class="btn btn-sm btn-sage" data-water="250">+250</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-water="-150">-150</button>
+          <button type="button" class="btn btn-sm btn-outline" id="btn-water-reset">Đặt lại</button>
+        </div>
+        <div id="water-slots-grid" class="grid-3" style="gap:6px;"></div>
+      </section>
+
+      <!-- Cân nặng & Triệu chứng hôm nay -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Cân nặng &amp; triệu chứng hôm nay</h2>
+            <p class="card-sub">Theo dõi diễn biến hằng ngày khi đi khám thai</p>
+          </div>
+          <span id="daily-log-badge" class="badge badge-muted">Chưa ghi</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="field" style="margin-bottom:0;">
+            <label class="label" for="daily-weight-input">Cân nặng (kg)</label>
+            <input id="daily-weight-input" type="number" step="0.1" min="30" max="150" class="input tabular" placeholder="VD: 52.5" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label class="label">Mức độ hôm nay</label>
+            <div id="daily-weight-delta" class="input" style="display:flex;align-items:center;font-size:12.5px;color:var(--muted);">Chưa có dữ liệu trước</div>
+          </div>
+        </div>
+
+        <label class="label">Triệu chứng (chọn nhiều mục)</label>
+        <div id="daily-symptom-chips" class="symptom-wrap"></div>
+
+        <div class="field">
+          <label class="label" for="daily-note-input">Ghi chú ngắn trong ngày</label>
+          <input id="daily-note-input" type="text" class="input" placeholder="VD: Sáng hơi nghén nhẹ, uống nước gừng thấy đỡ..." />
+        </div>
+
+        <button type="button" id="btn-save-daily-log" class="btn btn-sm btn-forest btn-block" style="margin-bottom:10px;">
+          Lưu ghi chú hôm nay
+        </button>
+
+        <details class="collapsible">
+          <summary>
+            <span>Lịch sử cân nặng &amp; triệu chứng (7 ngày gần nhất)</span>
+            <span>▾</span>
+          </summary>
+          <div class="collapsible-body" id="daily-log-history"></div>
+        </details>
+      </section>
+
+      <!-- Hẹn giờ tách Sắt & Sữa 90 phút -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Tách Sắt &amp; Sữa / Canxi (90 phút)</h2>
+            <p class="card-sub">Lưu mốc thời gian kể cả khi đóng app</p>
+          </div>
+          <span id="sep-badge" class="badge badge-muted">Sẵn sàng</span>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:12px;text-align:center;margin-bottom:10px;">
+          <div id="sep-clock" class="tabular" style="font-size:28px;font-weight:800;color:var(--forest);line-height:1.1;">01:30:00</div>
+          <p id="sep-target-note" class="text-xs text-muted" style="margin-top:4px;">Bấm Bắt đầu sau khi uống sắt/ăn bò hoặc uống sữa</p>
+        </div>
+        <div class="grid-3">
+          <button type="button" id="btn-sep-start" class="btn btn-sm btn-forest">Bắt đầu</button>
+          <button type="button" id="btn-sep-pause" class="btn btn-sm btn-sage">Tạm dừng</button>
+          <button type="button" id="btn-sep-reset" class="btn btn-sm btn-ghost">Đặt lại</button>
+        </div>
+      </section>
+
+      <!-- 7 cữ nhắc hằng ngày -->
+      <div class="row-between" style="margin:14px 2px 8px;">
+        <div>
+          <h2 class="card-title">7 cữ nhắc hôm nay</h2>
+          <p class="card-sub">Chạm vòng tròn để đánh dấu hoàn thành</p>
+        </div>
+        <span id="daily-rem-badge" class="badge badge-sage tabular">0/7</span>
+      </div>
+      <div id="today-reminders" class="stack-sm"></div>
+    </main>
+
+    <!-- ==================== TAB 2: THỰC ĐƠN ==================== -->
+    <main id="tab-menu" class="tab-panel">
+      <header class="page-header row-between">
+        <div>
+          <h1 class="page-title">Thực đơn 7 ngày dịu nhẹ</h1>
+          <p class="page-sub">Tuần 6 • Bắt đầu <strong id="menu-start-text">14/12/2026</strong> (ít mùi, chín kỹ)</p>
+        </div>
+        <button id="btn-menu-today" type="button" class="btn btn-xs btn-sage">Hôm nay</button>
+      </header>
+
+      <section class="card card-tight">
+        <div class="row-between" style="font-size:12.5px;font-weight:700;margin-bottom:6px;">
+          <span class="text-forest">Tiến độ hoàn thành tuần</span>
+          <span id="menu-progress-text" class="tabular" style="color:var(--sage);">0/7 ngày (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div id="menu-progress-bar" class="progress-fill" style="width:0%;"></div>
+        </div>
+      </section>
+
+      <div id="menu-day-chips" class="chip-scroll"></div>
+      <div id="menu-day-detail"></div>
+    </main>
+
+    <!-- ==================== TAB 3: CẨM NANG ==================== -->
+    <main id="tab-guide" class="tab-panel">
+      <header class="page-header">
+        <h1 class="page-title">Cẩm nang tuần 6</h1>
+        <p class="page-sub">Tra cứu nhanh chống nghén, an toàn thực phẩm &amp; vi chất</p>
+      </header>
+
+      <div class="field">
+        <input id="guide-search" type="search" class="input" placeholder="Tìm nhanh (vd: tóp mỡ, gừng, cá hồi, folate...)" aria-label="Tìm kiếm trong cẩm nang" />
+      </div>
+      <div id="guide-filter-chips" class="chip-scroll"></div>
+      <div id="guide-results" class="stack-sm"></div>
+    </main>
+
+    <!-- ==================== TAB 4: ĐI CHỢ ==================== -->
+    <main id="tab-grocery" class="tab-panel">
+      <header class="page-header row-between">
+        <div>
+          <h1 class="page-title">Danh sách đi chợ</h1>
+          <p class="page-sub" id="groc-sub">38 nguyên liệu khớp thực đơn 7 ngày</p>
+        </div>
+        <button id="btn-groc-reset" type="button" class="btn btn-xs btn-outline">Đặt lại</button>
+      </header>
+
+      <button id="btn-ask-husband-grocery" type="button" class="btn btn-terra btn-block" style="margin-bottom:12px;">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+        </svg>
+        Nhờ chồng mua đồ còn thiếu
+      </button>
+
+      <section class="card card-tight">
+        <div class="row-between" style="font-size:12.5px;font-weight:700;margin-bottom:6px;">
+          <span class="text-forest">Tiến độ đi chợ</span>
+          <span id="groc-progress-text" class="tabular" style="color:var(--sage);">0/38 (0%)</span>
+        </div>
+        <div class="progress-track" style="margin-bottom:8px;">
+          <div id="groc-progress-bar" class="progress-fill" style="width:0%;"></div>
+        </div>
+        <div class="row-between text-xs text-muted">
+          <span>Cần mua: <strong id="groc-need-count" class="text-terra">0</strong> món</span>
+          <span>Tổng tiền ước tính: <strong id="groc-total-cost" class="text-forest tabular">0 đ</strong></span>
+        </div>
+      </section>
+
+      <div id="groc-cat-chips" class="chip-scroll"></div>
+      <div id="groc-status-chips" class="chip-scroll" style="margin-top:-4px;"></div>
+
+      <form id="groc-add-form" class="card card-tight stack-sm">
+        <div class="row" style="gap:6px;">
+          <select id="groc-new-cat" class="mini-input" style="width:142px;min-height:42px;" aria-label="Chọn danh mục">
+            <option value="Đạm & Hải sản">Đạm &amp; Hải sản</option>
+            <option value="Rau xanh & Củ quả">Rau xanh &amp; Củ quả</option>
+            <option value="Tinh bột tốt">Tinh bột tốt</option>
+            <option value="Sữa, Hạt & Trái cây" selected>Sữa, Hạt &amp; Trái cây</option>
+          </select>
+          <input id="groc-new-name" type="text" class="mini-input" style="flex:1;min-width:0;min-height:42px;" placeholder="Thêm nguyên liệu khác..." />
+        </div>
+        <div class="row" style="gap:6px;">
+          <input id="groc-new-qty" type="text" class="mini-input" style="flex:1;min-height:42px;" placeholder="Số lượng (VD: 0,5 kg)" />
+          <input id="groc-new-price" type="number" min="0" class="mini-input tabular" style="width:105px;min-height:42px;" placeholder="Giá (đ)" />
+          <button type="submit" class="btn btn-sm btn-forest" style="min-height:42px;">Thêm</button>
+        </div>
+      </form>
+
+      <div id="groc-list"></div>
+    </main>
+
+    <!-- ==================== TAB 5: CÀI ĐẶT ==================== -->
+    <main id="tab-settings" class="tab-panel">
+      <header class="page-header">
+        <h1 class="page-title">Cài đặt &amp; Kết nối chồng</h1>
+        <p class="page-sub">Cài đặt thông báo đẩy, mốc thai kỳ và PWA</p>
+      </header>
+
+      <!-- 1. Kết nối thông báo tới điện thoại chồng -->
+      <section class="card" id="settings-husband-section" style="border-color:#E5CFC3;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" style="color:var(--terracotta-dark);">1. Kết nối thông báo tới điện thoại chồng</h2>
+            <p class="card-sub">Miễn phí, không cần máy chủ riêng</p>
+          </div>
+          <span id="settings-channel-badge" class="badge badge-muted">Chưa cài đẩy</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="label" for="set-wife-name">Tên vợ</label>
+            <input id="set-wife-name" type="text" class="input" placeholder="Mẹ bầu yêu" />
+          </div>
+          <div class="field">
+            <label class="label" for="set-husband-name">Tên chồng</label>
+            <input id="set-husband-name" type="text" class="input" placeholder="Chồng yêu" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="label" for="set-husband-phone">SĐT chồng (Gọi/SMS)</label>
+            <input id="set-husband-phone" type="tel" class="input" placeholder="09xxxxxxxx" />
+          </div>
+          <div class="field">
+            <label class="label" for="set-sms-mode">Định dạng SMS</label>
+            <select id="set-sms-mode" class="select">
+              <option value="auto">Tự động</option>
+              <option value="ios">iOS (&amp;body=)</option>
+              <option value="android">Android (?body=)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Kênh A: ntfy.sh -->
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:12px;margin-top:10px;">
+          <div class="row-between" style="margin-bottom:8px;">
+            <strong class="text-sm text-forest">Kênh A: ntfy.sh (Khuyên dùng)</strong>
+            <span class="badge badge-sage">Đẩy trực tiếp</span>
+          </div>
+          <div class="field">
+            <label class="label" for="set-ntfy-server">Máy chủ ntfy</label>
+            <input id="set-ntfy-server" type="url" class="input" value="https://ntfy.sh" />
+          </div>
+          <div class="field">
+            <label class="label" for="set-ntfy-topic">Mã kênh bí mật (topic)</label>
+            <div class="row">
+              <input id="set-ntfy-topic" type="text" class="input" style="flex:1;" placeholder="mebau-xxxxxxxxxxxx" />
+              <button type="button" id="btn-gen-topic" class="btn btn-sm btn-sage" style="white-space:nowrap;">Tạo mã</button>
+            </div>
+            <p class="text-xs text-muted" style="margin-top:4px;">Không chia sẻ mã kênh này công khai để tránh người lạ gửi/xem thông báo.</p>
+          </div>
+
+          <details class="collapsible" style="margin-bottom:10px;background:#FFFFFF;">
+            <summary>
+              <span>Nâng cao / Self-hosted (Bearer token)</span>
+              <span>▾</span>
+            </summary>
+            <div class="collapsible-body">
+              <label class="label" for="set-ntfy-token">Access Token (tùy chọn)</label>
+              <input id="set-ntfy-token" type="password" class="input" placeholder="tk_..." autocomplete="off" />
+            </div>
+          </details>
+
+          <div class="stack-sm">
+            <button type="button" id="btn-test-ntfy" class="btn btn-sm btn-forest btn-block">Gửi thử thông báo ngay</button>
+            <button type="button" id="btn-copy-husband-guide" class="btn btn-sm btn-outline btn-block">Sao chép hướng dẫn cho điện thoại chồng</button>
+          </div>
+        </div>
+
+        <!-- Kênh B: Telegram Bot -->
+        <details class="collapsible" style="margin-top:10px;">
+          <summary>
+            <span>Kênh B: Telegram Bot (Tùy chọn, riêng tư 100%)</span>
+            <span>▾</span>
+          </summary>
+          <div class="collapsible-body">
+            <div class="note-box terra" style="margin-bottom:10px;">
+              Lưu ý bảo mật: Bot Token chỉ được lưu trong <strong>localStorage</strong> trên máy này. Không chia sẻ file sau khi đã điền token.
+            </div>
+            <div class="field">
+              <label class="label" for="set-tg-token">Bot Token</label>
+              <div class="row">
+                <input id="set-tg-token" type="password" class="input" style="flex:1;" placeholder="123456:ABC-..." autocomplete="off" />
+                <button type="button" id="btn-toggle-tg-token" class="btn btn-xs btn-outline" style="min-height:46px;">Hiện</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="set-tg-chatid">Chat ID của chồng</label>
+              <input id="set-tg-chatid" type="text" class="input" placeholder="Ví dụ: 987654321" />
+            </div>
+            <button type="button" id="btn-test-tg" class="btn btn-sm btn-sage btn-block">Gửi thử Telegram</button>
+          </div>
+        </details>
+
+        <button type="button" id="btn-save-husband" class="btn btn-terra btn-block" style="margin-top:12px;">
+          Lưu cài đặt liên hệ chồng
+        </button>
+
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+          <div class="row-between" style="margin-bottom:6px;">
+            <strong class="text-sm text-forest">Lịch sử báo chồng (10 gần nhất)</strong>
+            <button type="button" id="btn-clear-history" class="btn btn-xs btn-ghost">Xóa lịch sử</button>
+          </div>
+          <div id="alert-history-list"></div>
+        </div>
+      </section>
+
+      <!-- 2. Thông tin thai kỳ & nhắc nhở -->
+      <section class="card">
+        <h2 class="card-title" style="margin-bottom:10px;">2. Thông tin thai kỳ &amp; 7 giờ nhắc</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label class="label" for="set-lmp">Ngày kinh cuối (LMP)</label>
+            <input id="set-lmp" type="date" class="input" />
+          </div>
+          <div class="field">
+            <label class="label" for="set-menu-start">Ngày bắt đầu thực đơn</label>
+            <input id="set-menu-start" type="date" class="input" />
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="set-water-goal">Mục tiêu nước uống mỗi ngày (ml)</label>
+          <input id="set-water-goal" type="number" min="500" max="5000" step="100" class="input" />
+        </div>
+        <div class="note-box" id="settings-milestones-preview" style="margin-bottom:10px;"></div>
+
+        <div class="switch-row">
+          <span class="text-sm fw-bold text-forest">Phát chuông êm dịu</span>
+          <button type="button" id="sw-sound" class="switch on" aria-label="Bật tắt âm thanh"></button>
+        </div>
+        <div class="switch-row">
+          <span class="text-sm fw-bold text-forest">Rung nhẹ điện thoại</span>
+          <button type="button" id="sw-vibrate" class="switch on" aria-label="Bật tắt rung"></button>
+        </div>
+
+        <div style="margin-top:10px;border-top:1px solid var(--border);padding-top:10px;">
+          <p class="label" style="margin-bottom:6px;">Giờ nhắc 7 cữ trong ngày</p>
+          <div id="settings-rem-times"></div>
+        </div>
+
+        <button type="button" id="btn-save-pregnancy" class="btn btn-forest btn-block" style="margin-top:12px;">
+          Lưu cài đặt thai kỳ
+        </button>
+      </section>
+
+      <!-- 3. Xuất lịch .ics -->
+      <section class="card">
+        <h2 class="card-title" style="margin-bottom:6px;">3. Xuất lịch nhắc (.ics)</h2>
+        <p class="card-sub" style="margin-bottom:10px;">Gồm 7 cữ lặp lại mỗi ngày + 4 mốc quan trọng (nhắc 09:00 sáng đúng ngày mốc) vào Lịch iPhone / Google Calendar.</p>
+        <div class="stack-sm">
+          <button type="button" id="btn-export-ics-settings" class="btn btn-terra btn-block">Tải file lịch nhắc (.ics)</button>
+          <button type="button" id="btn-test-chime" class="btn btn-sm btn-sage btn-block">Thử chuông Web Audio</button>
+        </div>
+      </section>
+
+      <!-- 4. Cài app (PWA) & Sao lưu -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">4. Cài đặt PWA &amp; Sao lưu</h2>
+          <span id="pwa-status-badge" class="badge badge-muted">Đang kiểm tra</span>
+        </div>
+
+        <button type="button" id="btn-pwa-install" class="btn btn-forest btn-block" style="display:none;margin-bottom:10px;">
+          Cài đặt ứng dụng vào màn hình chính
+        </button>
+
+        <div class="stack-sm" style="margin-bottom:12px;">
+          <div class="note-box"><strong>iPhone (Safari):</strong> Bấm biểu tượng Chia sẻ → chọn <em>"Thêm vào MH chính"</em>.</div>
+          <div class="note-box"><strong>Android (Chrome):</strong> Bấm dấu ⋮ góc trên phải → chọn <em>"Cài đặt ứng dụng"</em> hoặc <em>"Thêm vào màn hình chính"</em>.</div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:8px;">
+          <button type="button" id="btn-export-json" class="btn btn-sm btn-outline">Xuất JSON sao lưu</button>
+          <label class="btn btn-sm btn-outline" style="cursor:pointer;">
+            Nhập JSON
+            <input id="input-import-json" type="file" accept="application/json" style="display:none;" />
+          </label>
+        </div>
+
+        <button type="button" id="btn-dl-png-icons" class="btn btn-sm btn-sage btn-block" style="margin-bottom:8px;">
+          Tải icon PNG PWA (192px &amp; 512px) nếu cần
+        </button>
+
+        <button type="button" id="btn-factory-reset" class="btn btn-sm btn-ghost btn-block" style="color:var(--brick);border-color:#E7C2BB;">
+          Khôi phục toàn bộ dữ liệu mặc định
+        </button>
+      </section>
+
+      <p class="text-xs text-muted" style="text-align:center;padding:0 8px;">
+        Thông tin mang tính tham khảo dinh dưỡng thai kỳ tổng quát, không thay thế tư vấn hoặc chẩn đoán của bác sĩ.
+      </p>
+    </main>
+
+    <!-- ==================== FLOATING ACTION BUTTON: CẦN CHỒNG ==================== -->
+    <div class="fab-wrap">
+      <span class="fab-pulse" aria-hidden="true"></span>
+      <button type="button" id="fab-husband" class="fab-btn" aria-label="Mở bảng báo điện thoại chồng">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+        </svg>
+        <span>Cần chồng</span>
+      </button>
+    </div>
+
+    <!-- ==================== BOTTOM SHEET: CẦN CHỒNG HỖ TRỢ ==================== -->
+    <div id="alert-backdrop" class="sheet-backdrop"></div>
+    <section id="alert-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <h2 id="sheet-title" style="font-size:17px;font-weight:800;color:var(--forest);">Cần chồng hỗ trợ</h2>
+          <button type="button" id="sheet-status-chip" class="badge badge-muted" style="margin-top:5px;border:none;cursor:pointer;">
+            Chưa cài đặt thông báo đẩy — Chạm để cài
+          </button>
+        </div>
+        <button type="button" id="btn-close-sheet" class="icon-close" aria-label="Đóng">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="sheet-body">
+        <div id="preset-grid" class="preset-grid"></div>
+
+        <div id="urgent-inline-note" class="note-box brick" style="display:none;margin-bottom:10px;">
+          <strong>Lưu ý khẩn cấp:</strong> Nếu ra máu nhiều, đau dữ dội một bên, sốt cao hoặc choáng ngất, hãy gọi ngay <strong>115</strong> hoặc nhờ người đưa đi khám ngay.
+        </div>
+
+        <div class="field">
+          <label class="label" for="alert-message-input">Lời nhắn gửi chồng (có thể chỉnh sửa)</label>
+          <textarea id="alert-message-input" class="textarea" placeholder="Lời nhắn thêm hoặc chỉnh sửa nội dung..."></textarea>
+        </div>
+
+        <div id="alert-confirm-banner" class="note-box" style="display:none;margin-bottom:10px;"></div>
+
+        <button type="button" id="btn-send-alert" class="btn btn-terra btn-block" style="margin-bottom:10px;">
+          <span id="btn-send-alert-label">Báo điện thoại chồng ngay</span>
+        </button>
+
+        <div class="grid-3">
+          <a id="fallback-call" href="tel:" class="btn btn-sm btn-forest">Gọi điện</a>
+          <a id="fallback-sms" href="sms:" class="btn btn-sm btn-sage">Nhắn SMS</a>
+          <button type="button" id="fallback-share" class="btn btn-sm btn-outline">Zalo / Chia sẻ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BOTTOM NAVIGATION ==================== -->
+    <nav class="bottom-nav" aria-label="Điều hướng chính">
+      <div class="nav-grid">
+        <button type="button" class="nav-btn active" data-tab="today">
+          <svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75" /></svg>
+          <span>Hôm nay</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="menu">
+          <svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
+          <span>Thực đơn</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="guide">
+          <svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>
+          <span>Cẩm nang</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="grocery">
+          <svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272" /></svg>
+          <span>Đi chợ</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="settings">
+          <svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 010 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 010-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+          <span>Cài đặt</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'nhat_ky_me_bau_v3';
+      const SCHEMA_VERSION = 4;
+
+      const SYMPTOM_OPTIONS = [
+        'Bình thường',
+        'Buồn nôn / nghén',
+        'Mệt mỏi',
+        'Chóng mặt',
+        'Đầy bụng / ợ nóng',
+        'Đau lưng / lâm râm',
+        'Khó ngủ'
+      ];
+
+      const ALERT_PRESETS = [
+        {
+          id: 'nausea',
+          title: 'Buồn nôn / nghén',
+          shortPriority: 'Ưu tiên cao',
+          priority: 'high',
+          numPriority: 4,
+          tags: ['face_with_open_mouth', 'warning'],
+          msg: 'Chồng ơi, vợ đang buồn nôn/nghén, mang giúp vợ ít nước ấm hoặc bánh quy lạt nha.'
+        },
+        {
+          id: 'tired',
+          title: 'Mệt / cần nghỉ',
+          shortPriority: 'Bình thường',
+          priority: 'default',
+          numPriority: 3,
+          tags: ['sleepy'],
+          msg: 'Chồng ơi, vợ thấy hơi mệt và chóng mặt nhẹ, qua với vợ một chút nhé.'
+        },
+        {
+          id: 'urgent',
+          title: 'Đau bụng / cần ngay',
+          shortPriority: 'Khẩn cấp',
+          priority: 'urgent',
+          numPriority: 5,
+          tags: ['rotating_light', 'sos'],
+          msg: 'CẦN CHỒNG NGAY: Vợ thấy đau bụng / có dấu hiệu bất thường, chồng gọi lại hoặc về với vợ ngay nhé!'
+        },
+        {
+          id: 'water',
+          title: 'Cần lấy nước / đồ ăn',
+          shortPriority: 'Bình thường',
+          priority: 'default',
+          numPriority: 3,
+          tags: ['tea'],
+          msg: 'Chồng ơi, vợ đang nằm nghỉ, lấy giúp vợ ly nước ấm hoặc đồ ăn nhẹ nhé.'
+        },
+        {
+          id: 'craving',
+          title: 'Thèm ăn / mua đồ',
+          shortPriority: 'Nhẹ',
+          priority: 'low',
+          numPriority: 2,
+          tags: ['shopping_bags'],
+          msg: 'Chồng ơi, tiện đường mua giúp vợ chút đồ ăn nhẹ nha.'
+        },
+        {
+          id: 'call',
+          title: 'Gọi nói chuyện chút',
+          shortPriority: 'Nhẹ',
+          priority: 'low',
+          numPriority: 2,
+          tags: ['phone'],
+          msg: 'Chồng ơi, rảnh gọi điện nghe giọng vợ chút nha!'
+        }
+      ];
+
+      const REMINDER_SLOTS = [
+        { id: 0, label: 'Lót dạ sáng', time: '06:30', desc: '2–3 miếng bánh quy lạt / bánh mì nướng khô & nước ấm trước khi dậy.' },
+        { id: 1, label: 'Bữa sáng nhẹ', time: '07:30', desc: 'Cháo / phở nước trong ít mùi, ưu tiên đạm dễ tiêu.' },
+        { id: 2, label: 'Phụ sáng (Vitamin C)', time: '09:30', desc: 'Trái cây tươi ít ngọt hoặc sữa chua tiệt trùng.' },
+        { id: 3, label: 'Bữa trưa cân đối', time: '11:30', desc: '50% rau củ chín, 25% tinh bột chậm, 25% đạm nạc.' },
+        { id: 4, label: 'Phụ chiều', time: '15:00', desc: 'Khoai lang / bắp / bánh mì nguyên cám hoặc hạt rang mộc.' },
+        { id: 5, label: 'Bữa tối sớm dễ tiêu', time: '18:00', desc: 'Thanh đạm, ít dầu mỡ, không cay nồng để tránh ợ nóng.' },
+        { id: 6, label: 'Sữa ấm trước ngủ', time: '20:00', desc: '200 ml sữa tươi tiệt trùng ấm (40–45°C) cách giờ ngủ 1–2 giờ.' }
+      ];
+
+      const WATER_SLOT_DEFS = [
+        { label: '06:30–08:30', pct: 0.18 },
+        { label: '09:00–11:30', pct: 0.18 },
+        { label: '12:00–14:30', pct: 0.20 },
+        { label: '15:00–17:30', pct: 0.20 },
+        { label: '18:00–19:30', pct: 0.14 },
+        { label: '20:00–20:30', pct: 0.10 }
+      ];
+
+      const MENU_7_DAYS = [
+        {
+          short: 'T2', name: 'Thứ 2',
+          meals: [
+            { s: 'Sáng', f: 'Phở gà ta (bỏ da), thêm giá trụng chín, nước trong ít béo' },
+            { s: 'Phụ sáng', f: '1 quả ổi nhỏ + 5–6 hạt hạnh nhân rang mộc' },
+            { s: 'Trưa', f: 'Cơm + Thịt bò xào bông cải xanh & cà chua + Canh bí đỏ tôm băm' },
+            { s: 'Phụ chiều', f: '1 hũ sữa chua tiệt trùng không đường + thanh long' },
+            { s: 'Tối', f: 'Cơm (ít) + Cá lóc kho tộ nhạt + Canh rau ngót thịt bằm' },
+            { s: 'Phụ tối', f: '200 ml sữa tươi ấm tiệt trùng không đường (cách ngủ 1–2h)' }
+          ],
+          tip: 'Nếu nghén mùi thịt bò: đổi sang đậu hũ nhồi thịt hấp hoặc cháo trắng trứng chín kỹ.'
+        },
+        {
+          short: 'T3', name: 'Thứ 3',
+          meals: [
+            { s: 'Sáng', f: 'Cháo yến mạch thịt heo bằm, cà rốt, hành lá' },
+            { s: 'Phụ sáng', f: '1 quả cam xoàn hoặc múi bưởi vừa' },
+            { s: 'Trưa', f: 'Cơm + Đậu hũ nhồi thịt hấp + Rau muống luộc + Canh chua cá dịu' },
+            { s: 'Phụ chiều', f: '1 củ khoai lang luộc nhỏ' },
+            { s: 'Tối', f: 'Cơm + Tôm rim nhạt + Cải ngọt xào ít dầu + Canh mồng tơi mướp' },
+            { s: 'Phụ tối', f: '200 ml sữa đậu nành ấm không đường (bổ sung canxi)' }
+          ],
+          tip: 'Mùi gừng nhẹ trong cá hấp/cháo giúp dịu cảm giác buồn nôn rất tốt.'
+        },
+        {
+          short: 'T4', name: 'Thứ 4',
+          meals: [
+            { s: 'Sáng', f: 'Bánh mì nguyên cám + 2 trứng chín kỹ + 1/4 quả bơ' },
+            { s: 'Phụ sáng', f: '1 quả táo + vài hạt óc chó' },
+            { s: 'Trưa', f: 'Cơm + Cá hồi áp chảo nhạt + Bông cải luộc + Canh cải thảo' },
+            { s: 'Phụ chiều', f: '1 ly sinh tố bơ không đường (sữa tươi tiệt trùng)' },
+            { s: 'Tối', f: 'Cơm + Ức gà xào nấm hương & ớt chuông + Canh đậu hũ hẹ' },
+            { s: 'Phụ tối', f: '200 ml sữa tươi ấm tiệt trùng ít đường' }
+          ],
+          tip: 'Hơi đầy bụng thì bớt bơ, ưu tiên bánh mì nướng khô và nước gừng ấm pha loãng.'
+        },
+        {
+          short: 'T5', name: 'Thứ 5',
+          meals: [
+            { s: 'Sáng', f: 'Hủ tiếu nam vang nấu chín tại nhà (thịt nạc, tôm, trứng cút chín)' },
+            { s: 'Phụ sáng', f: '1 quả lê hoặc đu đủ chín (~150 g)' },
+            { s: 'Trưa', f: 'Cơm + Thịt heo nạc rim gừng nhạt + Đậu cô ve + Canh cua mồng tơi' },
+            { s: 'Phụ chiều', f: '1 trái bắp luộc nhỏ' },
+            { s: 'Tối', f: 'Cơm + Cá basa hấp gừng hành + Cải bó xôi xào dầu ô liu + Canh bí xanh' },
+            { s: 'Phụ tối', f: '1 hũ sữa chua không đường hoặc 200 ml sữa ấm' }
+          ],
+          tip: 'Cua đồng và giá đỗ luôn phải nấu chín sôi kỹ trước khi dùng.'
+        },
+        {
+          short: 'T6', name: 'Thứ 6',
+          meals: [
+            { s: 'Sáng', f: 'Bún gạo lứt thịt luộc + rau rửa sạch, nước mắm pha nhạt' },
+            { s: 'Phụ sáng', f: '1 quả chuối chín (giàu B6) + 1 muỗng hạt bí' },
+            { s: 'Trưa', f: 'Cơm + Thịt bò hầm cà rốt khoai tây + Su su luộc' },
+            { s: 'Phụ chiều', f: 'Đậu xanh / đậu đen nấu nhạt ít đường' },
+            { s: 'Tối', f: 'Cơm + Trứng cuộn rau củ chín + Đậu hũ sốt cà + Canh cải xanh gừng' },
+            { s: 'Phụ tối', f: '200 ml sữa tươi ấm tiệt trùng không đường' }
+          ],
+          tip: 'Chuối chín và hạt bí giàu B6 & magie, hỗ trợ giảm nghén và chuột rút.'
+        },
+        {
+          short: 'T7', name: 'Thứ 7',
+          meals: [
+            { s: 'Sáng', f: 'Xôi đậu xanh phần nhỏ + chà bông nạc tự làm nhạt + 1 trứng luộc chín' },
+            { s: 'Phụ sáng', f: '1 quả cam sành / cam xoàn' },
+            { s: 'Trưa', f: 'Cơm + Cá nục kho cà chua nhừ xương + Rau lang luộc + Canh bầu tôm' },
+            { s: 'Phụ chiều', f: '1 lát bánh mì nguyên cám + phô mai tiệt trùng ít béo' },
+            { s: 'Tối', f: 'Cơm + Mực xào dứa hành tây (chín kỹ) + Canh cải bẹ xanh thịt bằm' },
+            { s: 'Phụ tối', f: '200 ml sữa hạt óc chó/hạnh nhân không đường' }
+          ],
+          tip: 'Nếu ngấy mùi cá kho: đổi sang đậu hũ sốt nấm hoặc gà xé luộc chấm muối tiêu chanh nhạt.'
+        },
+        {
+          short: 'CN', name: 'Chủ nhật',
+          meals: [
+            { s: 'Sáng', f: 'Bánh cuốn nóng nhân thịt bằm mộc nhĩ + rau trụng chín, mắm pha loãng' },
+            { s: 'Phụ sáng', f: 'Thanh long đỏ + 1 hũ sữa chua không đường' },
+            { s: 'Trưa', f: 'Canh gà nấm thanh (gà ta bỏ da, nhiều nấm tươi) + bún gạo lứt' },
+            { s: 'Phụ chiều', f: '1 nắm nhỏ hạt điều rang mộc + 1 quả táo nhỏ' },
+            { s: 'Tối', f: 'Cơm + Đậu hũ kho nấm rơm + Bắp cải luộc + Cá diêu hồng nướng giấy bạc' },
+            { s: 'Phụ tối', f: '200 ml sữa tươi ấm tiệt trùng không đường' }
+          ],
+          tip: 'Cuối tuần có thể chia nhỏ bữa nếu mệt; tránh nằm ngay trong 2 giờ sau bữa tối.'
+        }
+      ];
+
+      const GUIDE_ITEMS = [
+        { cat: 'Chống nghén T1', badge: 'sage', title: 'Bánh quy lạt trước khi rời giường', desc: 'Để sẵn 2–3 miếng cạnh giường, ăn chậm trước khi ngồi dậy giúp giảm cồn cào và buồn nôn sáng.' },
+        { cat: 'Chống nghén T1', badge: 'sage', title: 'Nước gừng ấm pha loãng', desc: 'Nhấp từng ngụm nhỏ nước gừng tươi ấm (lượng vừa phải) hỗ trợ làm dịu dạ dày.' },
+        { cat: 'Chống nghén T1', badge: 'sage', title: 'Chọn món mát, ít mùi nồng', desc: 'Trái cây mát, sữa chua, bánh mì nướng, súp thanh giúp dễ ăn hơn món chiên xào nhiều dầu.' },
+        { cat: 'Chống nghén T1', badge: 'sage', title: 'Tránh để bụng quá đói hoặc quá no', desc: 'Chia nhỏ thành 6–7 cữ cách nhau 2–2,5 giờ để đường huyết và dạ dày luôn ổn định.' },
+        { cat: 'Tránh hoàn toàn', badge: 'brick', title: 'Rượu bia & đồ uống có cồn', desc: 'Tránh tuyệt đối trong suốt thai kỳ để bảo vệ sự phát triển não bộ và thể chất của thai nhi.' },
+        { cat: 'Tránh hoàn toàn', badge: 'brick', title: 'Thịt, cá, trứng sống hoặc tái', desc: 'Sushi cá sống, gỏi, tiết canh, bò tái, trứng lòng đào dễ nhiễm Salmonella và ký sinh trùng.' },
+        { cat: 'Tránh hoàn toàn', badge: 'brick', title: 'Sữa & phô mai chưa tiệt trùng', desc: 'Nguy cơ nhiễm vi khuẩn Listeria nguy hiểm cho thai kỳ. Luôn kiểm tra nhãn “đã tiệt trùng”.' },
+        { cat: 'Tránh hoàn toàn', badge: 'brick', title: 'Cá hàm lượng thủy ngân cao', desc: 'Tránh cá mập, cá kiếm, cá thu vua (king mackerel), cá ngừ mắt to/đại dương.' },
+        { cat: 'Tránh hoàn toàn', badge: 'brick', title: 'Đu đủ xanh & đồ lên men mất vệ sinh', desc: 'Tránh nhựa đu đủ xanh, nem chua sống, nước ép chưa tiệt trùng không rõ nguồn gốc.' },
+        { cat: 'Hạn chế', badge: 'amber', title: 'Caffeine (< 200 mg/ngày)', desc: 'Cộng dồn từ cà phê, trà xanh/đen, trà sữa, ca cao và sô cô la.' },
+        { cat: 'Hạn chế', badge: 'amber', title: 'Tóp mỡ & đồ chiên rán nhiều dầu', desc: 'Dễ gây đầy bụng, ợ nóng và tăng cân quá mức. Nếu thèm chỉ ăn vài miếng nhỏ tự thắng sạch kèm nhiều rau.' },
+        { cat: 'Hạn chế', badge: 'amber', title: 'Đường tinh luyện & nước ngọt', desc: 'Hạn chế bánh kẹo, trà sữa, nước ngọt có ga để ổn định đường huyết.' },
+        { cat: 'Hạn chế', badge: 'amber', title: 'Thực phẩm nhiều muối chế biến sẵn', desc: 'Mì gói, đồ hộp, xúc xích, chả lụa nhiều natri dễ gây khát và phù.' },
+        { cat: 'Hạn chế', badge: 'amber', title: 'Gan động vật', desc: 'Chứa rất nhiều vitamin A dạng retinol; không nên ăn thường xuyên trong 3 tháng đầu.' },
+        { cat: 'Ưu tiên', badge: 'sage', title: 'Sữa & sữa chua tiệt trùng ít đường', desc: 'Uống ấm 200 ml cách giờ ngủ 1–2 giờ hoặc chuyển sang ban ngày nếu dễ đầy bụng.' },
+        { cat: 'Ưu tiên', badge: 'sage', title: 'Cá ít thủy ngân nấu chín', desc: 'Cá hồi, cá lóc, cá basa, cá diêu hồng, cá nục nhỏ cung cấp DHA và đạm dễ tiêu.' },
+        { cat: 'Ưu tiên', badge: 'sage', title: 'Thịt nạc & trứng chín kỹ', desc: 'Nguồn đạm, sắt và choline thiết yếu cho sự phát triển sớm của thai nhi.' },
+        { cat: 'Ưu tiên', badge: 'sage', title: 'Rau xanh, trái cây sạch & hạt rang mộc', desc: 'Rửa kỹ dưới vòi nước chảy; bổ sung chất xơ giảm táo bón và vitamin tự nhiên.' },
+        { cat: 'Vi chất', badge: 'terra', title: 'Axit folic (Folate) · ~600 mcg/ngày', desc: 'Cải bó xôi, bông cải xanh, đậu xanh, quả bơ, trứng chín. Quan trọng nhất trong 3 tháng đầu.' },
+        { cat: 'Vi chất', badge: 'terra', title: 'Sắt · ~27 mg/ngày', desc: 'Thịt bò/heo nạc, rau ngót, cải bó xôi. Dùng kèm vitamin C và tách sữa/canxi 90 phút.' },
+        { cat: 'Vi chất', badge: 'terra', title: 'Canxi · ~1.000–1.200 mg/ngày', desc: 'Sữa tiệt trùng, sữa chua, phô mai, đậu phụ, cá nhỏ nhừ xương.' },
+        { cat: 'Vi chất', badge: 'terra', title: 'Vitamin D · ~600 IU/ngày', desc: 'Cá hồi, lòng đỏ trứng chín kỹ, sữa tăng cường vitamin D.' },
+        { cat: 'Vi chất', badge: 'terra', title: 'DHA / Omega-3 · ~200–300 mg/ngày', desc: 'Cá hồi, cá mòi, quả óc chó, hạt chia, hạt lanh.' },
+        { cat: 'Vi chất', badge: 'terra', title: 'I-ốt · ~220 mcg/ngày', desc: 'Muối i-ốt vừa phải, hải sản nấu chín kỹ, sữa, trứng chín.' },
+        { cat: 'Vi chất', badge: 'terra', title: 'Choline · ~450 mg/ngày', desc: 'Lòng đỏ trứng chín, thịt nạc, đậu nành, bông cải xanh.' },
+        { cat: 'Vi chất', badge: 'terra', title: 'Chất xơ · 25–30 g/ngày', desc: 'Rau xanh, khoai lang, yến mạch, thanh long, đu đủ chín kèm đủ nước.' },
+        { cat: 'Dấu hiệu cần khám', badge: 'brick', title: 'Khi nào cần đi khám ngay?', desc: 'Ra máu âm đạo, đau bụng dưới dữ dội (đặc biệt một bên), sốt cao ≥ 38°C, nôn ói liên tục không giữ được nước, hoặc chóng mặt muốn ngất. Hãy bấm “Báo chồng ngay” và đi khám sớm.' }
+      ];
+
+      const GROCERY_CATS = ['Đạm & Hải sản', 'Rau xanh & Củ quả', 'Tinh bột tốt', 'Sữa, Hạt & Trái cây'];
+
+      const DEFAULT_GROCERY = [
+        { id: 'g1', cat: 'Đạm & Hải sản', name: 'Thịt bò nạc', qty: '0,4 kg', status: 'need', price: 0 },
+        { id: 'g2', cat: 'Đạm & Hải sản', name: 'Thịt heo nạc thăn/bằm', qty: '0,6 kg', status: 'need', price: 0 },
+        { id: 'g3', cat: 'Đạm & Hải sản', name: 'Gà ta / ức gà bỏ da', qty: '0,9 kg', status: 'need', price: 0 },
+        { id: 'g4', cat: 'Đạm & Hải sản', name: 'Trứng gà sạch', qty: '10 quả', status: 'need', price: 0 },
+        { id: 'g5', cat: 'Đạm & Hải sản', name: 'Đậu hũ tươi & đậu hũ non', qty: '5 bìa', status: 'need', price: 0 },
+        { id: 'g6', cat: 'Đạm & Hải sản', name: 'Tôm tươi', qty: '0,4 kg', status: 'need', price: 0 },
+        { id: 'g7', cat: 'Đạm & Hải sản', name: 'Mực tươi', qty: '0,3 kg', status: 'need', price: 0 },
+        { id: 'g8', cat: 'Đạm & Hải sản', name: 'Cá lóc / cá diêu hồng', qty: '0,8 kg', status: 'need', price: 0 },
+        { id: 'g9', cat: 'Đạm & Hải sản', name: 'Cá hồi / cá basa / cá nục', qty: '0,6 kg', status: 'need', price: 0 },
+        { id: 'g10', cat: 'Đạm & Hải sản', name: 'Cua đồng xay sạch', qty: '0,25 kg', status: 'need', price: 0 },
+        { id: 'g11', cat: 'Rau xanh & Củ quả', name: 'Cải bó xôi', qty: '0,3 kg', status: 'need', price: 0 },
+        { id: 'g12', cat: 'Rau xanh & Củ quả', name: 'Bông cải xanh', qty: '0,4 kg', status: 'need', price: 0 },
+        { id: 'g13', cat: 'Rau xanh & Củ quả', name: 'Rau ngót & mồng tơi', qty: '0,6 kg', status: 'need', price: 0 },
+        { id: 'g14', cat: 'Rau xanh & Củ quả', name: 'Rau muống & rau lang', qty: '0,5 kg', status: 'need', price: 0 },
+        { id: 'g15', cat: 'Rau xanh & Củ quả', name: 'Cải ngọt, cải xanh, cải thảo', qty: '0,7 kg', status: 'need', price: 0 },
+        { id: 'g16', cat: 'Rau xanh & Củ quả', name: 'Đậu cô ve & su su', qty: '0,4 kg', status: 'need', price: 0 },
+        { id: 'g17', cat: 'Rau xanh & Củ quả', name: 'Bí đỏ, bí xanh & bầu', qty: '0,9 kg', status: 'need', price: 0 },
+        { id: 'g18', cat: 'Rau xanh & Củ quả', name: 'Cà rốt, khoai tây & bắp cải', qty: '0,6 kg', status: 'need', price: 0 },
+        { id: 'g19', cat: 'Rau xanh & Củ quả', name: 'Cà chua, mướp & ớt chuông', qty: '0,5 kg', status: 'need', price: 0 },
+        { id: 'g20', cat: 'Rau xanh & Củ quả', name: 'Nấm rơm / nấm hương tươi', qty: '0,35 kg', status: 'need', price: 0 },
+        { id: 'g21', cat: 'Rau xanh & Củ quả', name: 'Giá đỗ, dứa & rau thơm', qty: '0,4 kg', status: 'need', price: 0 },
+        { id: 'g22', cat: 'Rau xanh & Củ quả', name: 'Gừng tươi, hành, tỏi & chanh', qty: '0,25 kg', status: 'need', price: 0 },
+        { id: 'g23', cat: 'Tinh bột tốt', name: 'Gạo tẻ thơm', qty: '1 kg', status: 'need', price: 0 },
+        { id: 'g24', cat: 'Tinh bột tốt', name: 'Gạo lứt', qty: '0,5 kg', status: 'need', price: 0 },
+        { id: 'g25', cat: 'Tinh bột tốt', name: 'Yến mạch cán dẹt', qty: '0,25 kg', status: 'need', price: 0 },
+        { id: 'g26', cat: 'Tinh bột tốt', name: 'Khoai lang', qty: '0,5 kg', status: 'need', price: 0 },
+        { id: 'g27', cat: 'Tinh bột tốt', name: 'Bắp tươi', qty: '2 trái', status: 'need', price: 0 },
+        { id: 'g28', cat: 'Tinh bột tốt', name: 'Bánh mì nguyên cám', qty: '1 gói', status: 'need', price: 0 },
+        { id: 'g29', cat: 'Tinh bột tốt', name: 'Bánh quy lạt (lót dạ sáng)', qty: '1 hộp', status: 'need', price: 0 },
+        { id: 'g30', cat: 'Tinh bột tốt', name: 'Bún gạo lứt & hủ tiếu khô', qty: '0,5 kg', status: 'need', price: 0 },
+        { id: 'g31', cat: 'Sữa, Hạt & Trái cây', name: 'Sữa tươi tiệt trùng ít/không đường', qty: '1,5 lít', status: 'need', price: 0 },
+        { id: 'g32', cat: 'Sữa, Hạt & Trái cây', name: 'Sữa chua tiệt trùng không đường', qty: '4 hũ', status: 'need', price: 0 },
+        { id: 'g33', cat: 'Sữa, Hạt & Trái cây', name: 'Sữa đậu nành/hạt bổ sung canxi', qty: '0,5 lít', status: 'need', price: 0 },
+        { id: 'g34', cat: 'Sữa, Hạt & Trái cây', name: 'Phô mai tiệt trùng ít béo', qty: '1 hộp', status: 'need', price: 0 },
+        { id: 'g35', cat: 'Sữa, Hạt & Trái cây', name: 'Hạt rang mộc (hạnh nhân, óc chó, bí, điều)', qty: '0,2 kg', status: 'need', price: 0 },
+        { id: 'g36', cat: 'Sữa, Hạt & Trái cây', name: 'Chuối chín (giàu B6)', qty: '1 nải nhỏ', status: 'need', price: 0 },
+        { id: 'g37', cat: 'Sữa, Hạt & Trái cây', name: 'Quả bơ chín', qty: '0,4 kg', status: 'need', price: 0 },
+        { id: 'g38', cat: 'Sữa, Hạt & Trái cây', name: 'Ổi, cam, bưởi, táo, lê, thanh long, đu đủ chín', qty: '2 kg', status: 'need', price: 0 }
+      ];
+
+      const pad = n => String(n).padStart(2, '0');
+      const escapeHtml = s => String(s || '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+      const escapeICS = s => String(s || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/\r?\n/g, '\\n')
+        .replace(/;/g, '\\;')
+        .replace(/,/g, '\\,');
+      const todayKey = () => {
+        const d = new Date();
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      };
+      const parseYMD = str => {
+        const [y, m, d] = (str || '2026-10-30').split('-').map(Number);
+        return new Date(y || 2026, (m || 1) - 1, d || 1);
+      };
+      const addDays = (d, days) => {
+        const x = new Date(d.getTime());
+        x.setDate(x.getDate() + days);
+        return x;
+      };
+      const fmtDMY = d => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+      const fmtHM = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      const cleanPhone = p => String(p || '').replace(/[^0-9+]/g, '');
+
+      function getDefaultState() {
+        return {
+          version: SCHEMA_VERSION,
+          wifeName: 'Mẹ bầu yêu',
+          husbandName: 'Chồng yêu',
+          husbandPhone: '',
+          smsMode: 'auto',
+          ntfyServer: 'https://ntfy.sh',
+          ntfyTopic: '',
+          ntfyToken: '',
+          telegramToken: '',
+          telegramChatId: '',
+          lmpDate: '2026-10-30',
+          menuStartDate: '2026-12-14',
+          waterGoal: 2000,
+          soundEnabled: true,
+          vibrateEnabled: true,
+          reminders: REMINDER_SLOTS.map(s => ({ id: s.id, time: s.time })),
+          dailyWater: {},
+          dailyChecks: {},
+          dailyLogs: {},
+          sepEndTs: null,
+          sepPausedSec: null,
+          menuDoneDays: [false, false, false, false, false, false, false],
+          grocery: JSON.parse(JSON.stringify(DEFAULT_GROCERY)),
+          alertHistory: []
+        };
+      }
+
+      function normalizeState(parsed) {
+        const def = getDefaultState();
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return def;
+
+        const isPlainObj = v => v && typeof v === 'object' && !Array.isArray(v);
+        const validYMD = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+        const validHM = s => typeof s === 'string' && /^\d{2}:\d{2}$/.test(s);
+
+        const reminders = (Array.isArray(parsed.reminders) && parsed.reminders.length === 7)
+          ? def.reminders.map((d, i) => ({
+              id: i,
+              time: parsed.reminders[i] && validHM(parsed.reminders[i].time) ? parsed.reminders[i].time : d.time
+            }))
+          : def.reminders;
+
+        const menuDoneDays = (Array.isArray(parsed.menuDoneDays) && parsed.menuDoneDays.length === 7)
+          ? parsed.menuDoneDays.map(Boolean)
+          : def.menuDoneDays;
+
+        const validStatuses = new Set(['need', 'bought', 'have']);
+        const grocery = Array.isArray(parsed.grocery)
+          ? parsed.grocery
+              .filter(g => g && typeof g === 'object' && typeof g.name === 'string' && g.name.trim())
+              .map((g, idx) => ({
+                id: typeof g.id === 'string' && g.id ? g.id : `item-${idx}`,
+                cat: GROCERY_CATS.includes(g.cat) ? g.cat : 'Sữa, Hạt & Trái cây',
+                name: g.name.trim(),
+                qty: typeof g.qty === 'string' ? g.qty : '',
+                status: validStatuses.has(g.status) ? g.status : 'need',
+                price: Math.max(0, Number(g.price) || 0),
+                custom: Boolean(g.custom || (typeof g.id === 'string' && g.id.startsWith('custom-')))
+              }))
+          : def.grocery;
+
+        return {
+          ...def,
+          wifeName: typeof parsed.wifeName === 'string' && parsed.wifeName.trim() ? parsed.wifeName.trim() : def.wifeName,
+          husbandName: typeof parsed.husbandName === 'string' && parsed.husbandName.trim() ? parsed.husbandName.trim() : def.husbandName,
+          husbandPhone: typeof parsed.husbandPhone === 'string' ? parsed.husbandPhone : '',
+          smsMode: ['auto', 'ios', 'android'].includes(parsed.smsMode) ? parsed.smsMode : 'auto',
+          ntfyServer: typeof parsed.ntfyServer === 'string' && parsed.ntfyServer.trim() ? parsed.ntfyServer.trim() : def.ntfyServer,
+          ntfyTopic: typeof parsed.ntfyTopic === 'string' ? parsed.ntfyTopic : '',
+          ntfyToken: typeof parsed.ntfyToken === 'string' ? parsed.ntfyToken : '',
+          telegramToken: typeof parsed.telegramToken === 'string' ? parsed.telegramToken : '',
+          telegramChatId: typeof parsed.telegramChatId === 'string' ? parsed.telegramChatId : '',
+          lmpDate: validYMD(parsed.lmpDate) ? parsed.lmpDate : def.lmpDate,
+          menuStartDate: validYMD(parsed.menuStartDate) ? parsed.menuStartDate : def.menuStartDate,
+          waterGoal: Math.min(5000, Math.max(500, Number(parsed.waterGoal) || def.waterGoal)),
+          soundEnabled: parsed.soundEnabled !== undefined ? Boolean(parsed.soundEnabled) : def.soundEnabled,
+          vibrateEnabled: parsed.vibrateEnabled !== undefined ? Boolean(parsed.vibrateEnabled) : def.vibrateEnabled,
+          reminders,
+          dailyWater: isPlainObj(parsed.dailyWater) ? parsed.dailyWater : {},
+          dailyChecks: isPlainObj(parsed.dailyChecks) ? parsed.dailyChecks : {},
+          dailyLogs: isPlainObj(parsed.dailyLogs) ? parsed.dailyLogs : {},
+          sepEndTs: typeof parsed.sepEndTs === 'number' && parsed.sepEndTs > 0 ? parsed.sepEndTs : null,
+          sepPausedSec: typeof parsed.sepPausedSec === 'number' && parsed.sepPausedSec >= 0 ? parsed.sepPausedSec : null,
+          menuDoneDays,
+          grocery: grocery.length ? grocery : def.grocery,
+          alertHistory: Array.isArray(parsed.alertHistory) ? parsed.alertHistory.slice(0, 10) : []
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getDefaultState();
+          return normalizeState(JSON.parse(raw));
+        } catch (e) {
+          return getDefaultState();
+        }
+      }
+
+      function getAutoMenuDayIndex() {
+        const start = parseYMD(state.menuStartDate || '2026-12-14');
+        const now = new Date();
+        const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const diffDays = Math.round((todayMid - start) / 86400000);
+        return ((diffDays % 7) + 7) % 7;
+      }
+
+      let state = loadState();
+      let lastRenderedDate = todayKey();
+      let selectedMenuDay = getAutoMenuDayIndex();
+      let guideSearch = '';
+      let guideFilter = 'Tất cả';
+      let grocCatFilter = 'Tất cả';
+      let grocStatusFilter = 'Tất cả';
+      let selectedPresetId = 'nausea';
+      let isSendingAlert = false;
+      let cooldownTimer = null;
+      let confirmCb = null;
+      let sepTicker = null;
+      let deferredInstallPrompt = null;
+      let swRegistered = false;
+      let draftSymptoms = [];
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function updatePwaStatus() {
+        const badge = document.getElementById('pwa-status-badge');
+        const installBtn = document.getElementById('btn-pwa-install');
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+        if (isStandalone) {
+          badge.textContent = 'Đang chạy như App (PWA)';
+          badge.className = 'badge badge-sage';
+          installBtn.style.display = 'none';
+          return;
+        }
+        if (!location.protocol.startsWith('http')) {
+          badge.textContent = 'Mở file cục bộ (chưa có SW)';
+          badge.className = 'badge badge-muted';
+        } else if (swRegistered) {
+          badge.textContent = 'Sẵn sàng offline (PWA)';
+          badge.className = 'badge badge-sage';
+        } else {
+          badge.textContent = 'Web trực tuyến';
+          badge.className = 'badge badge-amber';
+        }
+        installBtn.style.display = deferredInstallPrompt ? 'flex' : 'none';
+      }
+
+      window.addEventListener('beforeinstallprompt', e => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        updatePwaStatus();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        updatePwaStatus();
+        showToast('Đã cài đặt Nhật Ký Mẹ Bầu lên màn hình chính!');
+      });
+
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js')
+            .then(() => {
+              swRegistered = true;
+              updatePwaStatus();
+            })
+            .catch(() => updatePwaStatus());
+        });
+      }
+
+      function generateIconPngBlob(size) {
+        return new Promise(resolve => {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const r = size * 0.22;
+
+          ctx.fillStyle = '#2D4739';
+          ctx.beginPath();
+          ctx.moveTo(r, 0);
+          ctx.lineTo(size - r, 0);
+          ctx.quadraticCurveTo(size, 0, size, r);
+          ctx.lineTo(size, size - r);
+          ctx.quadraticCurveTo(size, size, size - r, size);
+          ctx.lineTo(r, size);
+          ctx.quadraticCurveTo(0, size, 0, size - r);
+          ctx.lineTo(0, r);
+          ctx.quadraticCurveTo(0, 0, r, 0);
+          ctx.closePath();
+          ctx.fill();
+
+          const s = size / 128;
+          ctx.save();
+          ctx.scale(s, s);
+          ctx.fillStyle = '#C07A55';
+          ctx.beginPath();
+          ctx.moveTo(64, 96);
+          ctx.bezierCurveTo(64, 96, 32, 76, 32, 51);
+          ctx.bezierCurveTo(32, 39.4, 41.2, 30, 52.5, 30);
+          ctx.bezierCurveTo(58.8, 30, 62.5, 33.1, 64, 36.4);
+          ctx.bezierCurveTo(65.5, 33.1, 69.2, 30, 75.5, 30);
+          ctx.bezierCurveTo(86.8, 30, 96, 39.4, 96, 51);
+          ctx.bezierCurveTo(96, 76, 64, 96, 64, 96);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#F5F7F5';
+          ctx.beginPath();
+          ctx.arc(64, 58, 10, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          canvas.toBlob(resolve, 'image/png');
+        });
+      }
+
+      let toastTimer = null;
+      function showToast(msg, type = 'ok') {
+        const el = document.getElementById('toast');
+        el.className = 'toast show' + (type === 'warn' ? ' warn' : type === 'err' ? ' err' : '');
+        document.getElementById('toast-msg').textContent = msg;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+      }
+
+      function openConfirm(title, desc, cb) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-desc').textContent = desc;
+        confirmCb = cb;
+        document.getElementById('confirm-modal').classList.add('open');
+      }
+      function closeConfirm() {
+        document.getElementById('confirm-modal').classList.remove('open');
+        confirmCb = null;
+      }
+
+      function playChime() {
+        if (!state.soundEnabled) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          const ctx = new AC();
+          const now = ctx.currentTime;
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.18);
+            gain.gain.setValueAtTime(0.001, now + i * 0.18);
+            gain.gain.exponentialRampToValueAtTime(0.13, now + i * 0.18 + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.18 + 0.5);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.18);
+            osc.stop(now + i * 0.18 + 0.55);
+          });
+        } catch (e) {}
+      }
+
+      function vibrateGentle(pattern = [80, 40, 80]) {
+        if (!state.vibrateEnabled) return;
+        try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+      }
+
+      async function copyText(text, successMsg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          showToast(successMsg || 'Đã sao chép!');
+          return true;
+        } catch (e) {
+          showToast('Không thể sao chép tự động, vui lòng bôi đen copy.', 'warn');
+          return false;
+        }
+      }
+
+      function getMilestones() {
+        const lmp = parseYMD(state.lmpDate || '2026-10-30');
+        const now = new Date();
+        const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const diffDays = Math.round((todayMid - lmp) / 86400000);
+        const clampedDays = Math.max(0, Math.min(294, diffDays));
+        const week = Math.floor(clampedDays / 7);
+        const day = clampedDays % 7;
+
+        const t1End = addDays(lmp, 12 * 7);
+        const t2Start = addDays(lmp, 13 * 7);
+        const t3Start = addDays(lmp, 28 * 7);
+        const edd = addDays(lmp, 40 * 7);
+        const daysToT1End = Math.max(0, Math.round((t1End - todayMid) / 86400000));
+        const daysToEdd = Math.max(0, Math.round((edd - todayMid) / 86400000));
+        const stage = week <= 12 ? '3 tháng đầu' : week <= 27 ? '3 tháng giữa' : '3 tháng cuối';
+        return { lmp, week, day, t1End, t2Start, t3Start, edd, daysToT1End, daysToEdd, stage };
+      }
+
+      function getConfiguredChannels() {
+        const list = [];
+        if ((state.ntfyTopic || '').trim()) list.push('ntfy');
+        if ((state.telegramToken || '').trim() && (state.telegramChatId || '').trim()) list.push('Telegram');
+        return list;
+      }
+
+      function buildSmsHref(msg) {
+        const phone = cleanPhone(state.husbandPhone);
+        const isIOS = state.smsMode === 'ios' || (state.smsMode === 'auto' && /iPad|iPhone|iPod/i.test(navigator.userAgent));
+        const sep = isIOS ? '&' : '?';
+        return `sms:${phone}${phone || msg ? `${sep}body=${encodeURIComponent(msg)}` : ''}`;
+      }
+
+      function generateSecureTopic() {
+        const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+        const arr = new Uint8Array(12);
+        if (window.crypto && window.crypto.getRandomValues) {
+          window.crypto.getRandomValues(arr);
+        } else {
+          for (let i = 0; i < 12; i++) arr[i] = Math.floor(Math.random() * 256);
+        }
+        return 'mebau-' + Array.from(arr, b => chars[b % chars.length]).join('');
+      }
+
+      async function sendViaNtfy(title, message, preset) {
+        const server = (state.ntfyServer || 'https://ntfy.sh').trim().replace(/\/+$/, '');
+        const topic = (state.ntfyTopic || '').trim();
+        if (!topic) return { ok: false, channel: 'ntfy', error: 'Chưa có mã kênh ntfy' };
+
+        const headers = {};
+        if ((state.ntfyToken || '').trim()) {
+          headers['Authorization'] = `Bearer ${state.ntfyToken.trim()}`;
+        }
+
+        const ac1 = new AbortController();
+        const t1 = setTimeout(() => ac1.abort(), 10000);
+        try {
+          const body = JSON.stringify({
+            topic,
+            title,
+            message,
+            priority: preset.numPriority || 3,
+            tags: preset.tags || ['bell']
+          });
+          const res = await fetch(server, {
+            method: 'POST',
+            body,
+            headers,
+            signal: ac1.signal
+          });
+          clearTimeout(t1);
+          if (res.ok) return { ok: true, channel: 'ntfy' };
+          return { ok: false, channel: 'ntfy', error: `Lỗi máy chủ (${res.status})` };
+        } catch (err) {
+          clearTimeout(t1);
+          if (err && err.name === 'AbortError') {
+            return { ok: false, channel: 'ntfy', error: 'Quá thời gian chờ (10 giây)' };
+          }
+        }
+
+        const ac2 = new AbortController();
+        const t2 = setTimeout(() => ac2.abort(), 10000);
+        try {
+          const fbHeaders = {
+            ...headers,
+            'Priority': preset.priority || 'default',
+            'Tags': (preset.tags || ['bell']).join(',')
+          };
+          const res2 = await fetch(`${server}/${encodeURIComponent(topic)}`, {
+            method: 'POST',
+            body: `${title}\n\n${message}`,
+            headers: fbHeaders,
+            signal: ac2.signal
+          });
+          clearTimeout(t2);
+          if (res2.ok) return { ok: true, channel: 'ntfy' };
+          return { ok: false, channel: 'ntfy', error: `Lỗi máy chủ (${res2.status})` };
+        } catch (err2) {
+          clearTimeout(t2);
+          const msgErr = err2 && err2.name === 'AbortError'
+            ? 'Quá thời gian chờ (10 giây)'
+            : 'Không kết nối được ntfy (kiểm tra mạng/URL)';
+          return { ok: false, channel: 'ntfy', error: msgErr };
+        }
+      }
+
+      async function sendViaTelegram(title, message) {
+        const token = (state.telegramToken || '').trim();
+        const chatId = (state.telegramChatId || '').trim();
+        if (!token || !chatId) return { ok: false, channel: 'Telegram', error: 'Chưa đủ Token / Chat ID' };
+
+        const ac = new AbortController();
+        const timer = setTimeout(() => ac.abort(), 10000);
+        try {
+          const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: chatId, text: `${title}\n\n${message}` }),
+            signal: ac.signal
+          });
+          clearTimeout(timer);
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.ok !== false) return { ok: true, channel: 'Telegram' };
+          return { ok: false, channel: 'Telegram', error: data.description || `Lỗi HTTP ${res.status}` };
+        } catch (err) {
+          clearTimeout(timer);
+          return { ok: false, channel: 'Telegram', error: err && err.name === 'AbortError' ? 'Quá thời gian chờ (10 giây)' : 'Không kết nối được Telegram' };
+        }
+      }
+
+      function addHistoryLog(presetTitle, channels, ok, detail) {
+        state.alertHistory.unshift({
+          ts: Date.now(),
+          time: fmtHM(new Date()),
+          date: fmtDMY(new Date()),
+          title: presetTitle,
+          channel: channels,
+          ok: Boolean(ok),
+          detail: detail || ''
+        });
+        state.alertHistory = state.alertHistory.slice(0, 10);
+        saveState();
+        renderAlertHistory();
+      }
+
+      function updateChannelStatusUI() {
+        const pushCh = getConfiguredChannels();
+        const phone = cleanPhone(state.husbandPhone);
+        const parts = [...pushCh];
+        if (phone) parts.push('Gọi/SMS');
+
+        const chip = document.getElementById('sheet-status-chip');
+        const settingsBadge = document.getElementById('settings-channel-badge');
+        const homeStatus = document.getElementById('home-husband-status');
+
+        if (pushCh.length > 0) {
+          const label = `Sẵn sàng: ${parts.join(' + ')}`;
+          chip.textContent = label;
+          chip.className = 'badge badge-sage';
+          settingsBadge.textContent = pushCh.join(' + ');
+          settingsBadge.className = 'badge badge-sage';
+          homeStatus.textContent = label;
+        } else {
+          chip.textContent = 'Chưa cài đặt thông báo đẩy — Chạm để cài';
+          chip.className = 'badge badge-amber';
+          settingsBadge.textContent = 'Chưa cài đẩy';
+          settingsBadge.className = 'badge badge-muted';
+          homeStatus.textContent = phone ? 'Sẵn sàng Gọi/SMS (chưa cài ntfy/Telegram)' : 'Chạm để báo chồng hoặc cài đặt thông báo đẩy';
+        }
+
+        const telHref = phone ? `tel:${phone}` : 'tel:';
+        document.getElementById('fallback-call').setAttribute('href', telHref);
+        document.getElementById('home-quick-call').setAttribute('href', telHref);
+        syncFallbackSmsLink();
+      }
+
+      function syncFallbackSmsLink() {
+        const msg = document.getElementById('alert-message-input').value || '';
+        document.getElementById('fallback-sms').setAttribute('href', buildSmsHref(msg));
+      }
+
+      function renderPresetGrid() {
+        const box = document.getElementById('preset-grid');
+        box.innerHTML = ALERT_PRESETS.map(p => {
+          const sel = p.id === selectedPresetId ? ' selected' : '';
+          const urg = p.id === 'urgent' ? ' urgent' : '';
+          return `
+            <button type="button" class="preset-card${urg}${sel}" data-preset="${p.id}">
+              <strong>${escapeHtml(p.title)}</strong>
+              <span>${escapeHtml(p.shortPriority)}</span>
+            </button>
+          `;
+        }).join('');
+        box.querySelectorAll('[data-preset]').forEach(btn => {
+          btn.addEventListener('click', () => selectPreset(btn.dataset.preset, true));
+        });
+      }
+
+      function selectPreset(id, overwriteMsg = true) {
+        const preset = ALERT_PRESETS.find(p => p.id === id) || ALERT_PRESETS[0];
+        selectedPresetId = preset.id;
+        renderPresetGrid();
+        if (overwriteMsg) {
+          document.getElementById('alert-message-input').value = preset.msg;
+        }
+        document.getElementById('urgent-inline-note').style.display = preset.id === 'urgent' ? 'block' : 'none';
+        syncFallbackSmsLink();
+      }
+
+      function openAlertSheet(presetId, customMsg) {
+        document.getElementById('alert-confirm-banner').style.display = 'none';
+        if (presetId) selectPreset(presetId, !customMsg);
+        else selectPreset(selectedPresetId, false);
+        if (customMsg) {
+          document.getElementById('alert-message-input').value = customMsg;
+          syncFallbackSmsLink();
+        }
+        updateChannelStatusUI();
+        document.getElementById('alert-backdrop').classList.add('open');
+        document.getElementById('alert-sheet').classList.add('open');
+      }
+
+      function closeAlertSheet() {
+        document.getElementById('alert-backdrop').classList.remove('open');
+        document.getElementById('alert-sheet').classList.remove('open');
+      }
+
+      async function handleSendAlert() {
+        if (isSendingAlert) return;
+        const preset = ALERT_PRESETS.find(p => p.id === selectedPresetId) || ALERT_PRESETS[0];
+        const msg = document.getElementById('alert-message-input').value.trim() || preset.msg;
+        const title = `${state.wifeName || 'Mẹ bầu'}: ${preset.title}`;
+        const pushCh = getConfiguredChannels();
+        const banner = document.getElementById('alert-confirm-banner');
+        const btn = document.getElementById('btn-send-alert');
+
+        if (pushCh.length === 0) {
+          showToast('Chưa cài ntfy/Telegram — mở SMS hoặc Chia sẻ để báo chồng ngay.', 'warn');
+          banner.className = 'note-box terra';
+          banner.innerHTML = 'Chưa cài đặt kênh đẩy (ntfy/Telegram). Bạn có thể bấm <strong>Gọi điện</strong>, <strong>Nhắn SMS</strong> bên dưới hoặc <button type="button" id="inline-go-set" style="border:none;background:none;color:var(--forest);font-weight:800;text-decoration:underline;cursor:pointer;padding:0;">vào Cài đặt để bật thông báo đẩy</button>.';
+          banner.style.display = 'block';
+          const gs = document.getElementById('inline-go-set');
+          if (gs) gs.addEventListener('click', () => { closeAlertSheet(); switchTab('settings'); });
+
+          if (cleanPhone(state.husbandPhone)) {
+            window.location.href = buildSmsHref(msg);
+          } else {
+            await handleShareMessage(title, msg);
+          }
+          addHistoryLog(preset.title, 'Dự phòng SMS/Chia sẻ', true, 'Chưa cấu hình đẩy');
+          return;
+        }
+
+        isSendingAlert = true;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span><span>Đang gửi báo chồng...</span>';
+
+        const tasks = [];
+        if (pushCh.includes('ntfy')) tasks.push(sendViaNtfy(title, msg, preset));
+        if (pushCh.includes('Telegram')) tasks.push(sendViaTelegram(title, msg));
+        const results = await Promise.all(tasks);
+
+        const okList = results.filter(r => r.ok).map(r => r.channel);
+        const failList = results.filter(r => !r.ok).map(r => `${r.channel}: ${r.error}`);
+        const nowStr = fmtHM(new Date());
+
+        if (okList.length > 0) {
+          playChime();
+          vibrateGentle([80, 40, 80]);
+          const telHref = cleanPhone(state.husbandPhone) ? `tel:${cleanPhone(state.husbandPhone)}` : 'tel:';
+          banner.className = 'note-box';
+          banner.innerHTML = `Đã báo chồng qua <strong>${escapeHtml(okList.join(' + '))}</strong> lúc <strong>${nowStr}</strong>. Chưa thấy phản hồi? <a href="${telHref}" style="color:var(--brick);font-weight:800;text-decoration:underline;">Gọi điện ngay</a>.`;
+          banner.style.display = 'block';
+          showToast(`Đã gửi báo chồng lúc ${nowStr}!`);
+          addHistoryLog(preset.title, okList.join(' + '), true, failList.join('; '));
+        } else {
+          banner.className = 'note-box brick';
+          banner.innerHTML = `Chưa gửi được thông báo đẩy (${escapeHtml(failList.join(' • '))}). Hãy dùng nút <strong>Gọi điện</strong> hoặc <strong>Nhắn SMS</strong> ngay bên dưới!`;
+          banner.style.display = 'block';
+          showToast('Gửi thông báo đẩy thất bại — hãy gọi/SMS ngay!', 'err');
+          addHistoryLog(preset.title, pushCh.join(' + '), false, failList.join('; '));
+        }
+
+        let cd = 3;
+        btn.innerHTML = `<span>Đã gửi — chờ ${cd}s</span>`;
+        clearInterval(cooldownTimer);
+        cooldownTimer = setInterval(() => {
+          cd--;
+          if (cd <= 0) {
+            clearInterval(cooldownTimer);
+            isSendingAlert = false;
+            btn.disabled = false;
+            btn.innerHTML = '<span id="btn-send-alert-label">Báo điện thoại chồng ngay</span>';
+          } else {
+            btn.innerHTML = `<span>Đã gửi — chờ ${cd}s</span>`;
+          }
+        }, 1000);
+      }
+
+      async function handleShareMessage(title, msg) {
+        const text = `${title}\n${msg}`;
+        if (navigator.share) {
+          try {
+            await navigator.share({ title, text });
+            return;
+          } catch (e) {
+            if (e && e.name === 'AbortError') return;
+          }
+        }
+        await copyText(text, 'Đã sao chép lời nhắn — dán vào Zalo/Messenger để gửi!');
+      }
+
+      function renderToday() {
+        const ms = getMilestones();
+        document.getElementById('hero-wife-name').textContent = state.wifeName || 'Mẹ bầu yêu';
+        document.getElementById('hero-badge').innerHTML = `<span class="hero-dot"></span>Tuần ${ms.week} ngày ${ms.day} · ${ms.stage}`;
+        const now = new Date();
+        const daysVi = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+        document.getElementById('hero-date').textContent = `${daysVi[now.getDay()]}, ngày ${fmtDMY(now)}`;
+
+        const maxStage = ms.week <= 12 ? 12 : ms.week <= 27 ? 27 : 40;
+        const pct = Math.min(100, Math.round((ms.week / maxStage) * 100));
+        document.getElementById('hero-stage-text').textContent = `Tuần ${ms.week} / ${maxStage} — ${ms.stage}`;
+        document.getElementById('hero-countdown-t1').textContent = ms.daysToT1End > 0
+          ? `Còn ${ms.daysToT1End} ngày hết T1`
+          : 'Đã qua T1 (12 tuần)';
+        document.getElementById('hero-stage-bar').style.width = `${pct}%`;
+
+        document.getElementById('ms-t1').textContent = fmtDMY(ms.t1End);
+        document.getElementById('ms-t2').textContent = fmtDMY(ms.t2Start);
+        document.getElementById('ms-t3').textContent = fmtDMY(ms.t3Start);
+        document.getElementById('ms-edd').textContent = fmtDMY(ms.edd);
+        document.getElementById('hero-due-countdown').textContent = `Còn ${ms.daysToEdd} ngày đến ngày dự sinh ước tính (${fmtDMY(ms.edd)}).`;
+
+        renderWater();
+        renderDailyLog();
+        renderReminders();
+        renderSepTimer();
+        updateChannelStatusUI();
+      }
+
+      function renderWater() {
+        const key = todayKey();
+        const goal = Math.max(500, Number(state.waterGoal) || 2000);
+        const cur = Math.max(0, Number(state.dailyWater[key] || 0));
+        const pct = Math.min(100, Math.round((cur / goal) * 100));
+
+        document.getElementById('water-goal-text').textContent = goal.toLocaleString('vi-VN');
+        document.getElementById('water-goal-inline').textContent = goal.toLocaleString('vi-VN');
+        document.getElementById('water-current-text').textContent = cur.toLocaleString('vi-VN');
+        document.getElementById('water-pct-badge').textContent = `${pct}%`;
+        document.getElementById('water-bar').style.width = `${pct}%`;
+
+        document.getElementById('water-slots-grid').innerHTML = WATER_SLOT_DEFS.map(s => {
+          const ml = Math.round(goal * s.pct);
+          return `<div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:6px;text-align:center;">
+            <div style="font-size:10px;color:var(--muted);">${s.label}</div>
+            <strong class="tabular" style="font-size:12px;color:var(--forest);">${ml} ml</strong>
+          </div>`;
+        }).join('');
+      }
+
+      function renderSymptomChips() {
+        const wrap = document.getElementById('daily-symptom-chips');
+        wrap.innerHTML = SYMPTOM_OPTIONS.map(sym => {
+          const active = draftSymptoms.includes(sym) ? ' active' : '';
+          return `<button type="button" class="symptom-chip${active}" data-sym="${escapeHtml(sym)}">${escapeHtml(sym)}</button>`;
+        }).join('');
+        wrap.querySelectorAll('[data-sym]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const sym = btn.dataset.sym;
+            if (sym === 'Bình thường') {
+              draftSymptoms = draftSymptoms.includes(sym) ? [] : ['Bình thường'];
+            } else {
+              draftSymptoms = draftSymptoms.filter(s => s !== 'Bình thường');
+              if (draftSymptoms.includes(sym)) {
+                draftSymptoms = draftSymptoms.filter(s => s !== sym);
+              } else {
+                draftSymptoms.push(sym);
+              }
+            }
+            renderSymptomChips();
+          });
+        });
+      }
+
+      function renderDailyLog() {
+        const key = todayKey();
+        const todayEntry = state.dailyLogs[key] || null;
+        const badge = document.getElementById('daily-log-badge');
+        const weightInp = document.getElementById('daily-weight-input');
+        const noteInp = document.getElementById('daily-note-input');
+        const deltaEl = document.getElementById('daily-weight-delta');
+
+        if (todayEntry) {
+          badge.textContent = todayEntry.updatedAt ? `Đã lưu ${todayEntry.updatedAt}` : 'Đã ghi';
+          badge.className = 'badge badge-sage';
+          weightInp.value = todayEntry.weight ? todayEntry.weight : '';
+          noteInp.value = todayEntry.note || '';
+          draftSymptoms = Array.isArray(todayEntry.symptoms) ? [...todayEntry.symptoms] : [];
+        } else {
+          badge.textContent = 'Chưa ghi';
+          badge.className = 'badge badge-muted';
+          weightInp.value = '';
+          noteInp.value = '';
+          draftSymptoms = [];
+        }
+        renderSymptomChips();
+
+        const sortedDates = Object.keys(state.dailyLogs).filter(k => k < key && state.dailyLogs[k] && state.dailyLogs[k].weight > 0).sort().reverse();
+        if (todayEntry && todayEntry.weight > 0 && sortedDates.length > 0) {
+          const prevW = Number(state.dailyLogs[sortedDates[0]].weight);
+          const diff = (Number(todayEntry.weight) - prevW).toFixed(1);
+          const sign = Number(diff) > 0 ? '+' : '';
+          deltaEl.textContent = `${sign}${diff} kg so với ${fmtDMY(parseYMD(sortedDates[0]))}`;
+          deltaEl.style.color = 'var(--forest)';
+        } else if (sortedDates.length > 0) {
+          const prevW = Number(state.dailyLogs[sortedDates[0]].weight);
+          deltaEl.textContent = `Gần nhất: ${prevW.toFixed(1)} kg`;
+          deltaEl.style.color = 'var(--muted)';
+        } else {
+          deltaEl.textContent = 'Chưa có dữ liệu trước';
+          deltaEl.style.color = 'var(--muted)';
+        }
+
+        const histEl = document.getElementById('daily-log-history');
+        const recentKeys = Object.keys(state.dailyLogs).sort().reverse().slice(0, 7);
+        if (!recentKeys.length) {
+          histEl.innerHTML = '<p class="text-xs text-muted">Chưa có nhật ký cân nặng &amp; triệu chứng nào.</p>';
+          return;
+        }
+        histEl.innerHTML = recentKeys.map(k => {
+          const item = state.dailyLogs[k];
+          const dLabel = k === key ? `Hôm nay (${fmtDMY(parseYMD(k))})` : fmtDMY(parseYMD(k));
+          const syms = Array.isArray(item.symptoms) && item.symptoms.length ? item.symptoms.join(', ') : 'Không ghi triệu chứng';
+          return `
+            <div class="hist-item">
+              <div class="row-between">
+                <strong class="text-forest">${escapeHtml(dLabel)}</strong>
+                ${item.weight ? `<span class="badge badge-sage tabular">${Number(item.weight).toFixed(1)} kg</span>` : '<span class="badge badge-muted">-- kg</span>'}
+              </div>
+              <div class="text-xs text-terra" style="margin-top:3px;">${escapeHtml(syms)}</div>
+              ${item.note ? `<div class="text-xs text-muted" style="margin-top:2px;">${escapeHtml(item.note)}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderReminders() {
+        const key = todayKey();
+        if (!state.dailyChecks[key]) state.dailyChecks[key] = {};
+        const checks = state.dailyChecks[key];
+        let doneCount = 0;
+
+        const el = document.getElementById('today-reminders');
+        el.innerHTML = REMINDER_SLOTS.map((slot, idx) => {
+          const isDone = Boolean(checks[idx]);
+          if (isDone) doneCount++;
+          const time = (state.reminders[idx] && state.reminders[idx].time) || slot.time;
+          return `
+            <div class="check-card ${isDone ? 'done' : ''}">
+              <button type="button" class="check-circle" data-rem-check="${idx}" aria-label="Đánh dấu ${escapeHtml(slot.label)}">
+                ${isDone ? '<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+              </button>
+              <div style="flex:1;min-width:0;">
+                <div class="row-between">
+                  <strong class="check-title text-sm text-forest">${escapeHtml(slot.label)}</strong>
+                  <span class="badge badge-terra tabular">${escapeHtml(time)}</span>
+                </div>
+                <p class="check-desc text-xs text-muted" style="margin-top:3px;">${escapeHtml(slot.desc)}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+        document.getElementById('daily-rem-badge').textContent = `${doneCount}/7`;
+
+        el.querySelectorAll('[data-rem-check]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.remCheck);
+            state.dailyChecks[key][idx] = !state.dailyChecks[key][idx];
+            saveState();
+            renderReminders();
+            if (state.dailyChecks[key][idx]) showToast(`Đã hoàn thành: ${REMINDER_SLOTS[idx].label}`);
+          });
+        });
+      }
+
+      function renderSepTimer() {
+        let remSec = 90 * 60;
+        const badge = document.getElementById('sep-badge');
+        const note = document.getElementById('sep-target-note');
+
+        if (state.sepEndTs) {
+          const left = Math.ceil((state.sepEndTs - Date.now()) / 1000);
+          if (left > 0) {
+            remSec = left;
+            badge.textContent = 'Đang đếm';
+            badge.className = 'badge badge-terra';
+            note.textContent = `Hoàn tất lúc ${fmtHM(new Date(state.sepEndTs))}`;
+          } else {
+            state.sepEndTs = null;
+            state.sepPausedSec = 0;
+            saveState();
+            clearInterval(sepTicker);
+            sepTicker = null;
+            remSec = 0;
+            badge.textContent = 'Đã đủ 90p';
+            badge.className = 'badge badge-sage';
+            note.textContent = 'Đã đủ 90 phút — mẹ có thể dùng sữa hoặc sắt tiếp!';
+            playChime();
+            vibrateGentle([120, 60, 120]);
+            showToast('Đã đủ 90 phút tách Sắt & Sữa / Canxi!');
+          }
+        } else if (typeof state.sepPausedSec === 'number' && state.sepPausedSec >= 0) {
+          remSec = state.sepPausedSec;
+          if (remSec === 0) {
+            badge.textContent = 'Đã đủ 90p';
+            badge.className = 'badge badge-sage';
+            note.textContent = 'Đã đủ 90 phút — bấm Đặt lại để dùng lượt mới';
+          } else {
+            badge.textContent = 'Tạm dừng';
+            badge.className = 'badge badge-amber';
+            note.textContent = 'Bấm Bắt đầu để tiếp tục đếm ngược';
+          }
+        } else {
+          badge.textContent = 'Sẵn sàng';
+          badge.className = 'badge badge-muted';
+          note.textContent = 'Bấm Bắt đầu sau khi uống sắt/ăn bò hoặc uống sữa';
+        }
+
+        const h = Math.floor(remSec / 3600);
+        const m = Math.floor((remSec % 3600) / 60);
+        const s = remSec % 60;
+        document.getElementById('sep-clock').textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+      }
+
+      function ensureSepTicker() {
+        clearInterval(sepTicker);
+        sepTicker = null;
+        if (state.sepEndTs) {
+          sepTicker = setInterval(renderSepTimer, 1000);
+        }
+      }
+
+      function renderMenu() {
+        const startObj = parseYMD(state.menuStartDate || '2026-12-14');
+        document.getElementById('menu-start-text').textContent = fmtDMY(startObj);
+
+        const autoIdx = getAutoMenuDayIndex();
+        const todayBtn = document.getElementById('btn-menu-today');
+        todayBtn.style.visibility = selectedMenuDay === autoIdx ? 'hidden' : 'visible';
+
+        const doneCount = state.menuDoneDays.filter(Boolean).length;
+        const pct = Math.round((doneCount / 7) * 100);
+        document.getElementById('menu-progress-text').textContent = `${doneCount}/7 ngày (${pct}%)`;
+        document.getElementById('menu-progress-bar').style.width = `${pct}%`;
+
+        const chips = document.getElementById('menu-day-chips');
+        chips.innerHTML = MENU_7_DAYS.map((d, i) => `
+          <button type="button" class="chip ${i === selectedMenuDay ? 'active' : ''}" data-mday="${i}">
+            <span>${d.short}${i === autoIdx ? ' • Nay' : ''}</span>
+            ${state.menuDoneDays[i] ? '<span style="width:7px;height:7px;border-radius:50%;background:#84C9A1;"></span>' : ''}
+          </button>
+        `).join('');
+        chips.querySelectorAll('[data-mday]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedMenuDay = Number(btn.dataset.mday);
+            renderMenu();
+          });
+        });
+
+        const day = MENU_7_DAYS[selectedMenuDay];
+        const dayDate = addDays(startObj, selectedMenuDay);
+        const isDone = Boolean(state.menuDoneDays[selectedMenuDay]);
+        const isTodayMenu = selectedMenuDay === autoIdx;
+
+        document.getElementById('menu-day-detail').innerHTML = `
+          <section class="card">
+            <div class="card-header" style="border-bottom:1px solid var(--border);padding-bottom:10px;">
+              <div>
+                <div class="row" style="gap:6px;">
+                  <h2 class="card-title">${day.name} · ${fmtDMY(dayDate)}</h2>
+                  ${isTodayMenu ? '<span class="badge badge-terra">Hôm nay</span>' : ''}
+                </div>
+                <p class="card-sub">6 bữa dịu nhẹ tuần 6</p>
+              </div>
+              <button type="button" id="btn-menu-done" class="btn btn-xs ${isDone ? 'btn-forest' : 'btn-sage'}">
+                ${isDone ? 'Đã xong ✓' : 'Hoàn thành ngày này'}
+              </button>
+            </div>
+            <div class="stack-sm" style="margin-bottom:12px;">
+              ${day.meals.map(m => `
+                <div style="display:flex;align-items:flex-start;gap:10px;font-size:13px;">
+                  <span class="badge badge-terra" style="min-width:74px;justify-content:center;margin-top:2px;">${escapeHtml(m.s)}</span>
+                  <span style="flex:1;">${escapeHtml(m.f)}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="note-box">
+              <strong>Mẹo đổi món T1:</strong> ${escapeHtml(day.tip)}
+            </div>
+          </section>
+        `;
+
+        document.getElementById('btn-menu-done').addEventListener('click', () => {
+          state.menuDoneDays[selectedMenuDay] = !state.menuDoneDays[selectedMenuDay];
+          saveState();
+          renderMenu();
+          showToast(state.menuDoneDays[selectedMenuDay] ? `Đã hoàn thành thực đơn ${day.name}!` : `Đã bỏ đánh dấu ${day.name}`);
+        });
+      }
+
+      function renderGuide() {
+        const cats = ['Tất cả', 'Chống nghén T1', 'Tránh hoàn toàn', 'Hạn chế', 'Ưu tiên', 'Vi chất', 'Dấu hiệu cần khám'];
+        const chips = document.getElementById('guide-filter-chips');
+        chips.innerHTML = cats.map(c => `<button type="button" class="chip ${guideFilter === c ? 'active' : ''}" data-gcat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join('');
+        chips.querySelectorAll('[data-gcat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            guideFilter = btn.dataset.gcat;
+            renderGuide();
+          });
+        });
+
+        const kw = guideSearch.trim().toLowerCase();
+        const filtered = GUIDE_ITEMS.filter(it => {
+          if (guideFilter !== 'Tất cả' && it.cat !== guideFilter) return false;
+          if (kw && !it.title.toLowerCase().includes(kw) && !it.desc.toLowerCase().includes(kw) && !it.cat.toLowerCase().includes(kw)) return false;
+          return true;
+        });
+
+        const resEl = document.getElementById('guide-results');
+        if (!filtered.length) {
+          resEl.innerHTML = '<div class="card text-sm text-muted" style="text-align:center;">Không tìm thấy mục phù hợp.</div>';
+          return;
+        }
+        resEl.innerHTML = filtered.map(it => `
+          <div class="card card-tight" style="margin-bottom:0;">
+            <div class="row-between" style="margin-bottom:4px;">
+              <span class="badge badge-${it.badge}">${escapeHtml(it.cat)}</span>
+            </div>
+            <h3 class="card-title" style="font-size:14px;margin-bottom:3px;">${escapeHtml(it.title)}</h3>
+            <p class="text-sm text-muted">${escapeHtml(it.desc)}</p>
+            ${it.cat === 'Dấu hiệu cần khám' ? `<button type="button" class="btn btn-sm btn-brick btn-block" style="margin-top:10px;" id="btn-guide-urgent">Báo chồng ngay</button>` : ''}
+          </div>
+        `).join('');
+        const uBtn = document.getElementById('btn-guide-urgent');
+        if (uBtn) uBtn.addEventListener('click', () => openAlertSheet('urgent'));
+      }
+
+      const STATUS_META = {
+        need: { label: 'Cần mua', cls: 'groc-status-need', next: 'bought' },
+        bought: { label: 'Đã mua', cls: 'groc-status-bought', next: 'have' },
+        have: { label: 'Sẵn có', cls: 'groc-status-have', next: 'need' }
+      };
+
+      function renderGrocery() {
+        const total = state.grocery.length;
+        const done = state.grocery.filter(i => i.status === 'bought' || i.status === 'have').length;
+        const need = state.grocery.filter(i => i.status === 'need').length;
+        const cost = state.grocery.reduce((sum, i) => sum + (Number(i.price) || 0), 0);
+        const pct = total ? Math.round((done / total) * 100) : 0;
+
+        document.getElementById('groc-sub').textContent = `${total} nguyên liệu khớp thực đơn 7 ngày`;
+        document.getElementById('groc-progress-text').textContent = `${done}/${total} (${pct}%)`;
+        document.getElementById('groc-progress-bar').style.width = `${pct}%`;
+        document.getElementById('groc-need-count').textContent = String(need);
+        document.getElementById('groc-total-cost').textContent = `${cost.toLocaleString('vi-VN')} đ`;
+
+        const cats = ['Tất cả', ...GROCERY_CATS];
+        const cEl = document.getElementById('groc-cat-chips');
+        cEl.innerHTML = cats.map(c => `<button type="button" class="chip ${grocCatFilter === c ? 'active' : ''}" data-gcat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join('');
+        cEl.querySelectorAll('[data-gcat]').forEach(btn => {
+          btn.addEventListener('click', () => { grocCatFilter = btn.dataset.gcat; renderGrocery(); });
+        });
+
+        const statuses = [{ k: 'Tất cả', l: 'Mọi trạng thái' }, { k: 'need', l: 'Cần mua' }, { k: 'bought', l: 'Đã mua' }, { k: 'have', l: 'Sẵn có' }];
+        const sEl = document.getElementById('groc-status-chips');
+        sEl.innerHTML = statuses.map(s => `<button type="button" class="chip ${grocStatusFilter === s.k ? 'active' : ''}" data-gstat="${s.k}">${s.l}</button>`).join('');
+        sEl.querySelectorAll('[data-gstat]').forEach(btn => {
+          btn.addEventListener('click', () => { grocStatusFilter = btn.dataset.gstat; renderGrocery(); });
+        });
+
+        const filtered = state.grocery.filter(i => {
+          if (grocCatFilter !== 'Tất cả' && i.cat !== grocCatFilter) return false;
+          if (grocStatusFilter !== 'Tất cả' && i.status !== grocStatusFilter) return false;
+          return true;
+        });
+
+        const grouped = {};
+        filtered.forEach(it => {
+          if (!grouped[it.cat]) grouped[it.cat] = [];
+          grouped[it.cat].push(it);
+        });
+
+        const listEl = document.getElementById('groc-list');
+        const keys = Object.keys(grouped);
+        if (!keys.length) {
+          listEl.innerHTML = '<div class="card text-sm text-muted" style="text-align:center;">Không có nguyên liệu ở bộ lọc này.</div>';
+          return;
+        }
+
+        listEl.innerHTML = keys.map(cat => `
+          <section class="card">
+            <div class="card-header" style="border-bottom:1px solid var(--border);padding-bottom:8px;">
+              <h2 class="card-title">${escapeHtml(cat)}</h2>
+              <span class="badge badge-sage">${grouped[cat].length} món</span>
+            </div>
+            <div>
+              ${grouped[cat].map(it => {
+                const sm = STATUS_META[it.status] || STATUS_META.need;
+                return `
+                  <div class="groc-item">
+                    <div class="row-between">
+                      <strong class="text-sm" style="flex:1;min-width:0;${it.status !== 'need' ? 'color:var(--muted);text-decoration:line-through;' : 'color:var(--ink);'}">${escapeHtml(it.name)}</strong>
+                      <button type="button" class="groc-status-pill ${sm.cls}" data-gcycle="${escapeHtml(it.id)}">${sm.label}</button>
+                    </div>
+                    <div class="row" style="gap:6px;">
+                      <input type="text" class="mini-input" style="flex:1;" value="${escapeHtml(it.qty)}" data-gqty="${escapeHtml(it.id)}" placeholder="Khối lượng" aria-label="Khối lượng" />
+                      <input type="number" min="0" class="mini-input tabular" style="width:100px;" value="${it.price ? Number(it.price) : ''}" data-gprice="${escapeHtml(it.id)}" placeholder="Giá (đ)" aria-label="Giá tiền" />
+                      <button type="button" class="btn-del-groc" data-gdel="${escapeHtml(it.id)}" aria-label="Xóa ${escapeHtml(it.name)}" title="Xóa món này">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `).join('');
+
+        listEl.querySelectorAll('[data-gcycle]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const it = state.grocery.find(x => x.id === btn.dataset.gcycle);
+            if (!it) return;
+            it.status = (STATUS_META[it.status] || STATUS_META.need).next;
+            saveState();
+            renderGrocery();
+          });
+        });
+        listEl.querySelectorAll('[data-gqty]').forEach(inp => {
+          inp.addEventListener('change', () => {
+            const it = state.grocery.find(x => x.id === inp.dataset.gqty);
+            if (it) { it.qty = inp.value.trim(); saveState(); }
+          });
+        });
+        listEl.querySelectorAll('[data-gprice]').forEach(inp => {
+          inp.addEventListener('change', () => {
+            const it = state.grocery.find(x => x.id === inp.dataset.gprice);
+            if (it) {
+              it.price = Math.max(0, Number(inp.value) || 0);
+              saveState();
+              renderGrocery();
+            }
+          });
+        });
+        listEl.querySelectorAll('[data-gdel]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.gdel;
+            const it = state.grocery.find(x => x.id === id);
+            if (!it) return;
+            const doDelete = () => {
+              state.grocery = state.grocery.filter(x => x.id !== id);
+              saveState();
+              renderGrocery();
+              showToast(`Đã xóa "${it.name}" khỏi danh sách.`);
+            };
+            if (it.custom || id.startsWith('custom-')) {
+              doDelete();
+            } else {
+              openConfirm('Xóa nguyên liệu này?', `Bạn muốn xóa "${it.name}" khỏi danh sách đi chợ? (Có thể khôi phục mặc định trong Cài đặt)`, doDelete);
+            }
+          });
+        });
+      }
+
+      function askHusbandGrocery() {
+        const needed = state.grocery.filter(i => i.status === 'need');
+        if (!needed.length) {
+          showToast('Tất cả nguyên liệu đều đã mua hoặc sẵn có!');
+          return;
+        }
+        const grouped = {};
+        needed.forEach(i => {
+          if (!grouped[i.cat]) grouped[i.cat] = [];
+          grouped[i.cat].push(`- ${i.name}${i.qty ? ' (' + i.qty + ')' : ''}`);
+        });
+        const lines = ['Chồng ơi, tiện đường mua giúp vợ các món còn thiếu nha:'];
+        Object.keys(grouped).forEach(cat => {
+          lines.push(`\n[${cat}]`);
+          lines.push(grouped[cat].join('\n'));
+        });
+        openAlertSheet('craving', lines.join('\n'));
+      }
+
+      function renderSettings() {
+        document.getElementById('set-wife-name').value = state.wifeName;
+        document.getElementById('set-husband-name').value = state.husbandName;
+        document.getElementById('set-husband-phone').value = state.husbandPhone;
+        document.getElementById('set-sms-mode').value = state.smsMode || 'auto';
+        document.getElementById('set-ntfy-server').value = state.ntfyServer || 'https://ntfy.sh';
+        document.getElementById('set-ntfy-topic').value = state.ntfyTopic || '';
+        document.getElementById('set-ntfy-token').value = state.ntfyToken || '';
+        document.getElementById('set-tg-token').value = state.telegramToken || '';
+        document.getElementById('set-tg-chatid').value = state.telegramChatId || '';
+
+        document.getElementById('set-lmp').value = state.lmpDate;
+        document.getElementById('set-menu-start').value = state.menuStartDate;
+        document.getElementById('set-water-goal').value = state.waterGoal;
+
+        document.getElementById('sw-sound').classList.toggle('on', Boolean(state.soundEnabled));
+        document.getElementById('sw-vibrate').classList.toggle('on', Boolean(state.vibrateEnabled));
+
+        const ms = getMilestones();
+        document.getElementById('settings-milestones-preview').innerHTML =
+          `Hiện tại: <strong>${ms.week} tuần ${ms.day} ngày</strong> • Hết T1: <strong>${fmtDMY(ms.t1End)}</strong> • Vào T2: <strong>${fmtDMY(ms.t2Start)}</strong> • Vào T3: <strong>${fmtDMY(ms.t3Start)}</strong> • Dự sinh: <strong>${fmtDMY(ms.edd)}</strong>`;
+
+        document.getElementById('settings-rem-times').innerHTML = REMINDER_SLOTS.map((s, idx) => `
+          <div class="row-between" style="padding:5px 0;border-bottom:1px solid var(--border);">
+            <span class="text-sm text-forest fw-bold">${escapeHtml(s.label)}</span>
+            <input type="time" class="mini-input tabular" value="${escapeHtml(state.reminders[idx].time)}" data-rem-time="${idx}" />
+          </div>
+        `).join('');
+
+        renderAlertHistory();
+        updateChannelStatusUI();
+        updatePwaStatus();
+      }
+
+      function renderAlertHistory() {
+        const el = document.getElementById('alert-history-list');
+        if (!state.alertHistory.length) {
+          el.innerHTML = '<p class="text-xs text-muted">Chưa có lịch sử gửi thông báo.</p>';
+          return;
+        }
+        const telHref = cleanPhone(state.husbandPhone) ? `tel:${cleanPhone(state.husbandPhone)}` : 'tel:';
+        el.innerHTML = state.alertHistory.map(h => `
+          <div class="hist-item">
+            <div class="row-between">
+              <strong class="text-forest">${escapeHtml(h.title)}</strong>
+              <span class="badge ${h.ok ? 'badge-sage' : 'badge-brick'}">${h.ok ? 'Đã gửi' : 'Lỗi'}</span>
+            </div>
+            <div class="row-between text-xs text-muted" style="margin-top:3px;">
+              <span>${escapeHtml(h.time)} · ${escapeHtml(h.date)} · ${escapeHtml(h.channel)}</span>
+              <a href="${telHref}" style="color:var(--terracotta-dark);font-weight:700;text-decoration:none;">Gọi lại</a>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function exportICS() {
+        const now = new Date();
+        const ymd = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
+        const dtStamp = `${now.getUTCFullYear()}${pad(now.getUTCMonth() + 1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}${pad(now.getUTCSeconds())}Z`;
+        const ms = getMilestones();
+
+        const lines = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Nhat Ky Me Bau Tuan 6//VI',
+          'CALSCALE:GREGORIAN',
+          'METHOD:PUBLISH',
+          'X-WR-CALNAME:' + escapeICS('Nhật Ký Mẹ Bầu — Tuần 6')
+        ];
+
+        REMINDER_SLOTS.forEach((slot, idx) => {
+          const [hh, mm] = (state.reminders[idx].time || slot.time).split(':').map(Number);
+          const end = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm + 15);
+          lines.push(
+            'BEGIN:VEVENT',
+            `UID:mebau-daily-${idx}-${ymd}@local`,
+            `DTSTAMP:${dtStamp}`,
+            `DTSTART:${ymd}T${pad(hh)}${pad(mm)}00`,
+            `DTEND:${end.getFullYear()}${pad(end.getMonth() + 1)}${pad(end.getDate())}T${pad(end.getHours())}${pad(end.getMinutes())}00`,
+            'RRULE:FREQ=DAILY',
+            `SUMMARY:${escapeICS(slot.label + ' - Nhật Ký Mẹ Bầu')}`,
+            `DESCRIPTION:${escapeICS(slot.desc)}`,
+            'BEGIN:VALARM',
+            'TRIGGER:PT0M',
+            'ACTION:DISPLAY',
+            `DESCRIPTION:${escapeICS(slot.label)}`,
+            'END:VALARM',
+            'END:VEVENT'
+          );
+        });
+
+        [
+          { d: ms.t1End, id: 't1', title: 'Mốc 12 tuần: Kết thúc 3 tháng đầu' },
+          { d: ms.t2Start, id: 't2', title: 'Mốc 13 tuần: Bắt đầu 3 tháng giữa' },
+          { d: ms.t3Start, id: 't3', title: 'Mốc 28 tuần: Bắt đầu 3 tháng cuối' },
+          { d: ms.edd, id: 'edd', title: 'Dự sinh ước tính (40 tuần)' }
+        ].forEach(ev => {
+          const s = `${ev.d.getFullYear()}${pad(ev.d.getMonth() + 1)}${pad(ev.d.getDate())}`;
+          const nextD = addDays(ev.d, 1);
+          const e = `${nextD.getFullYear()}${pad(nextD.getMonth() + 1)}${pad(nextD.getDate())}`;
+          lines.push(
+            'BEGIN:VEVENT',
+            `UID:mebau-ms-${ev.id}-${s}@local`,
+            `DTSTAMP:${dtStamp}`,
+            `DTSTART;VALUE=DATE:${s}`,
+            `DTEND;VALUE=DATE:${e}`,
+            `SUMMARY:${escapeICS(ev.title)}`,
+            'BEGIN:VALARM',
+            'TRIGGER:PT9H',
+            'ACTION:DISPLAY',
+            `DESCRIPTION:${escapeICS(ev.title)}`,
+            'END:VALARM',
+            'END:VEVENT'
+          );
+        });
+
+        lines.push('END:VCALENDAR');
+        const blob = new Blob(['\uFEFF' + lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Lich_Nhac_Me_Bau_Tuan_6.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Đã tải file lịch .ics! Mở file để thêm vào Lịch điện thoại.');
+      }
+
+      function switchTab(tab) {
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById(`tab-${tab}`).classList.add('active');
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function bindEvents() {
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        document.getElementById('fab-husband').addEventListener('click', () => openAlertSheet());
+        document.getElementById('btn-home-open-alert').addEventListener('click', () => openAlertSheet());
+        document.getElementById('btn-close-sheet').addEventListener('click', closeAlertSheet);
+        document.getElementById('alert-backdrop').addEventListener('click', closeAlertSheet);
+        document.getElementById('sheet-status-chip').addEventListener('click', () => {
+          closeAlertSheet();
+          switchTab('settings');
+        });
+        document.getElementById('alert-message-input').addEventListener('input', syncFallbackSmsLink);
+        document.getElementById('btn-send-alert').addEventListener('click', handleSendAlert);
+        document.getElementById('fallback-share').addEventListener('click', () => {
+          const p = ALERT_PRESETS.find(x => x.id === selectedPresetId) || ALERT_PRESETS[0];
+          const msg = document.getElementById('alert-message-input').value.trim() || p.msg;
+          handleShareMessage(`${state.wifeName || 'Mẹ bầu'}: ${p.title}`, msg);
+        });
+
+        document.querySelectorAll('[data-quick-preset]').forEach(btn => {
+          btn.addEventListener('click', () => openAlertSheet(btn.dataset.quickPreset));
+        });
+
+        document.querySelectorAll('[data-water]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const k = todayKey();
+            state.dailyWater[k] = Math.max(0, (Number(state.dailyWater[k]) || 0) + Number(btn.dataset.water));
+            saveState();
+            renderWater();
+          });
+        });
+        document.getElementById('btn-water-reset').addEventListener('click', () => {
+          state.dailyWater[todayKey()] = 0;
+          saveState();
+          renderWater();
+          showToast('Đã đặt lại lượng nước hôm nay.');
+        });
+
+        document.getElementById('btn-save-daily-log').addEventListener('click', () => {
+          const wRaw = document.getElementById('daily-weight-input').value.trim();
+          const weight = wRaw ? Math.min(200, Math.max(25, Number(wRaw))) : null;
+          const note = document.getElementById('daily-note-input').value.trim();
+          if (!weight && draftSymptoms.length === 0 && !note) {
+            showToast('Hãy nhập cân nặng, chọn triệu chứng hoặc ghi chú trước khi lưu.', 'warn');
+            return;
+          }
+          state.dailyLogs[todayKey()] = {
+            weight: weight ? Number(weight.toFixed(1)) : null,
+            symptoms: [...draftSymptoms],
+            note,
+            updatedAt: fmtHM(new Date())
+          };
+          saveState();
+          renderDailyLog();
+          showToast('Đã lưu cân nặng & triệu chứng hôm nay!');
+        });
+
+        document.getElementById('btn-sep-start').addEventListener('click', () => {
+          if (state.sepEndTs) return;
+          const dur = (typeof state.sepPausedSec === 'number' && state.sepPausedSec > 0) ? state.sepPausedSec : 90 * 60;
+          state.sepEndTs = Date.now() + dur * 1000;
+          state.sepPausedSec = null;
+          saveState();
+          renderSepTimer();
+          ensureSepTicker();
+        });
+        document.getElementById('btn-sep-pause').addEventListener('click', () => {
+          if (!state.sepEndTs) return;
+          state.sepPausedSec = Math.max(0, Math.ceil((state.sepEndTs - Date.now()) / 1000));
+          state.sepEndTs = null;
+          saveState();
+          clearInterval(sepTicker);
+          sepTicker = null;
+          renderSepTimer();
+        });
+        document.getElementById('btn-sep-reset').addEventListener('click', () => {
+          state.sepEndTs = null;
+          state.sepPausedSec = null;
+          saveState();
+          clearInterval(sepTicker);
+          sepTicker = null;
+          renderSepTimer();
+        });
+
+        document.getElementById('btn-menu-today').addEventListener('click', () => {
+          selectedMenuDay = getAutoMenuDayIndex();
+          renderMenu();
+        });
+
+        document.getElementById('guide-search').addEventListener('input', e => {
+          guideSearch = e.target.value;
+          renderGuide();
+        });
+
+        document.getElementById('btn-ask-husband-grocery').addEventListener('click', askHusbandGrocery);
+        document.getElementById('btn-groc-reset').addEventListener('click', () => {
+          openConfirm('Đặt lại danh sách đi chợ?', 'Đưa toàn bộ nguyên liệu hiện tại về trạng thái "Cần mua".', () => {
+            state.grocery.forEach(i => { i.status = 'need'; });
+            saveState();
+            renderGrocery();
+            showToast('Đã đặt lại danh sách đi chợ.');
+          });
+        });
+        document.getElementById('groc-add-form').addEventListener('submit', e => {
+          e.preventDefault();
+          const catEl = document.getElementById('groc-new-cat');
+          const nameEl = document.getElementById('groc-new-name');
+          const qtyEl = document.getElementById('groc-new-qty');
+          const priceEl = document.getElementById('groc-new-price');
+          const name = nameEl.value.trim();
+          if (!name) {
+            showToast('Vui lòng nhập tên nguyên liệu.', 'warn');
+            return;
+          }
+          const cat = GROCERY_CATS.includes(catEl.value) ? catEl.value : 'Sữa, Hạt & Trái cây';
+          state.grocery.unshift({
+            id: 'custom-' + Date.now(),
+            cat,
+            name,
+            qty: qtyEl.value.trim() || 'Tùy ý',
+            status: 'need',
+            price: Math.max(0, Number(priceEl.value) || 0),
+            custom: true
+          });
+          nameEl.value = '';
+          qtyEl.value = '';
+          priceEl.value = '';
+          saveState();
+          renderGrocery();
+          showToast(`Đã thêm "${name}" vào nhóm ${cat}.`);
+        });
+
+        document.getElementById('btn-gen-topic').addEventListener('click', () => {
+          const code = generateSecureTopic();
+          document.getElementById('set-ntfy-topic').value = code;
+          showToast(`Đã tạo mã kênh bí mật: ${code}`);
+        });
+
+        document.getElementById('btn-toggle-tg-token').addEventListener('click', e => {
+          const inp = document.getElementById('set-tg-token');
+          const show = inp.type === 'password';
+          inp.type = show ? 'text' : 'password';
+          e.target.textContent = show ? 'Ẩn' : 'Hiện';
+        });
+
+        const saveHusbandFields = () => {
+          state.wifeName = document.getElementById('set-wife-name').value.trim() || 'Mẹ bầu yêu';
+          state.husbandName = document.getElementById('set-husband-name').value.trim() || 'Chồng yêu';
+          state.husbandPhone = document.getElementById('set-husband-phone').value.trim();
+          state.smsMode = document.getElementById('set-sms-mode').value || 'auto';
+          state.ntfyServer = document.getElementById('set-ntfy-server').value.trim() || 'https://ntfy.sh';
+          state.ntfyTopic = document.getElementById('set-ntfy-topic').value.trim();
+          state.ntfyToken = document.getElementById('set-ntfy-token').value.trim();
+          state.telegramToken = document.getElementById('set-tg-token').value.trim();
+          state.telegramChatId = document.getElementById('set-tg-chatid').value.trim();
+          saveState();
+          renderToday();
+          renderAlertHistory();
+        };
+
+        document.getElementById('btn-save-husband').addEventListener('click', () => {
+          saveHusbandFields();
+          showToast('Đã lưu cài đặt kết nối điện thoại chồng!');
+        });
+
+        document.getElementById('btn-test-ntfy').addEventListener('click', async () => {
+          saveHusbandFields();
+          const res = await sendViaNtfy(
+            `${state.wifeName}: Gửi thử ntfy`,
+            'Kết nối thành công! Điện thoại chồng sẽ nhận thông báo khi vợ cần hỗ trợ.',
+            { numPriority: 3, priority: 'default', tags: ['white_check_mark', 'heart'] }
+          );
+          if (res.ok) {
+            playChime();
+            showToast('Gửi thử ntfy thành công!');
+            addHistoryLog('Gửi thử ntfy', 'ntfy', true);
+          } else {
+            showToast(`Thử ntfy lỗi: ${res.error}`, 'err');
+            addHistoryLog('Gửi thử ntfy', 'ntfy', false, res.error);
+          }
+        });
+
+        document.getElementById('btn-test-tg').addEventListener('click', async () => {
+          saveHusbandFields();
+          const res = await sendViaTelegram(
+            `${state.wifeName}: Gửi thử Telegram`,
+            'Kết nối Bot Telegram thành công!'
+          );
+          if (res.ok) {
+            playChime();
+            showToast('Gửi thử Telegram thành công!');
+            addHistoryLog('Gửi thử Telegram', 'Telegram', true);
+          } else {
+            showToast(`Thử Telegram lỗi: ${res.error}`, 'err');
+            addHistoryLog('Gửi thử Telegram', 'Telegram', false, res.error);
+          }
+        });
+
+        document.getElementById('btn-copy-husband-guide').addEventListener('click', () => {
+          saveHusbandFields();
+          const topic = state.ntfyTopic || '(chưa tạo mã kênh)';
+          const text =
+            `Hướng dẫn nhận thông báo khi vợ cần hỗ trợ:\n` +
+            `1. Tải app "ntfy" miễn phí:\n` +
+            `   • iPhone: https://apps.apple.com/app/ntfy/id1625396347\n` +
+            `   • Android: https://play.google.com/store/apps/details?id=io.heckel.ntfy\n` +
+            `2. Mở app ntfy → Bấm dấu + (Subscribe to topic)\n` +
+            `3. Nhập đúng mã kênh bí mật: ${topic}\n` +
+            `4. Cho phép thông báo (Notifications) để nhận chuông ngay khi vợ bấm "Cần chồng".`;
+          copyText(text, 'Đã sao chép hướng dẫn — dán gửi cho chồng qua Zalo/SMS!');
+        });
+
+        document.getElementById('btn-clear-history').addEventListener('click', () => {
+          state.alertHistory = [];
+          saveState();
+          renderAlertHistory();
+          showToast('Đã xóa lịch sử báo chồng.');
+        });
+
+        document.getElementById('sw-sound').addEventListener('click', () => {
+          state.soundEnabled = !state.soundEnabled;
+          saveState();
+          renderSettings();
+        });
+        document.getElementById('sw-vibrate').addEventListener('click', () => {
+          state.vibrateEnabled = !state.vibrateEnabled;
+          saveState();
+          renderSettings();
+        });
+
+        document.getElementById('btn-save-pregnancy').addEventListener('click', () => {
+          state.lmpDate = document.getElementById('set-lmp').value || '2026-10-30';
+          state.menuStartDate = document.getElementById('set-menu-start').value || '2026-12-14';
+          state.waterGoal = Math.min(5000, Math.max(500, Number(document.getElementById('set-water-goal').value) || 2000));
+          document.querySelectorAll('[data-rem-time]').forEach(inp => {
+            const idx = Number(inp.dataset.remTime);
+            if (inp.value) state.reminders[idx].time = inp.value;
+          });
+          selectedMenuDay = getAutoMenuDayIndex();
+          saveState();
+          renderToday();
+          renderMenu();
+          renderSettings();
+          showToast('Đã lưu cài đặt thai kỳ!');
+        });
+
+        document.getElementById('btn-export-ics-home').addEventListener('click', exportICS);
+        document.getElementById('btn-export-ics-settings').addEventListener('click', exportICS);
+        document.getElementById('btn-test-chime').addEventListener('click', () => {
+          playChime();
+          vibrateGentle([80, 40, 80]);
+          showToast('Đang phát chuông Web Audio dịu nhẹ.');
+        });
+
+        document.getElementById('btn-pwa-install').addEventListener('click', async () => {
+          if (!deferredInstallPrompt) return;
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          updatePwaStatus();
+        });
+
+        document.getElementById('btn-dl-png-icons').addEventListener('click', async () => {
+          for (const size of [192, 512]) {
+            const blob = await generateIconPngBlob(size);
+            if (!blob) continue;
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `icon-${size}.png`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+          }
+          showToast('Đã tải icon-192.png & icon-512.png!');
+        });
+
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `nhat-ky-me-bau-backup-${todayKey()}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Đã xuất file JSON sao lưu.');
+        });
+
+        document.getElementById('input-import-json').addEventListener('change', e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+                throw new Error('Invalid');
+              }
+              state = normalizeState(parsed);
+              selectedMenuDay = getAutoMenuDayIndex();
+              saveState();
+              renderAll();
+              showToast('Đã nhập dữ liệu sao lưu thành công!');
+            } catch (err) {
+              showToast('File JSON không hợp lệ.', 'err');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        document.getElementById('btn-factory-reset').addEventListener('click', () => {
+          openConfirm('Khôi phục dữ liệu mặc định?', 'Toàn bộ cài đặt, lịch sử báo chồng, ghi chú và danh sách đi chợ sẽ được đặt lại.', () => {
+            state = getDefaultState();
+            selectedMenuDay = getAutoMenuDayIndex();
+            saveState();
+            renderAll();
+            showToast('Đã khôi phục mặc định.');
+          });
+        });
+
+        document.getElementById('confirm-cancel').addEventListener('click', closeConfirm);
+        document.getElementById('confirm-ok').addEventListener('click', () => {
+          if (confirmCb) confirmCb();
+          closeConfirm();
+        });
+      }
+
+      function tickClock() {
+        document.getElementById('live-clock').textContent = fmtHM(new Date());
+        const nowKey = todayKey();
+        if (nowKey !== lastRenderedDate) {
+          lastRenderedDate = nowKey;
+          selectedMenuDay = getAutoMenuDayIndex();
+          renderToday();
+          renderMenu();
+        }
+      }
+
+      function renderAll() {
+        renderToday();
+        renderMenu();
+        renderGuide();
+        renderGrocery();
+        renderSettings();
+        renderPresetGrid();
+        tickClock();
+        ensureSepTicker();
+      }
+
+      renderAll();
+      bindEvents();
+      setInterval(tickClock, 1000);
+    })();
+  </script>
+</body>
+</html>
+```
