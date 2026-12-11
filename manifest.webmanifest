@@ -1,0 +1,23 @@
+```json
+{
+  "name": "Nhật Ký Mẹ Bầu — Tuần 6",
+  "short_name": "Mẹ Bầu",
+  "description": "Nhật ký thai kỳ, thực đơn 7 ngày, danh sách đi chợ và báo điện thoại chồng.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F7F5",
+  "theme_color": "#2D4739",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
+```
+
+---
